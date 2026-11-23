@@ -3,4 +3,5 @@
 export const environment = {
   // apiUrl: 'http://localhost:1997/api',
     apiUrl: 'https://pms-oxymecie.vn/oxymecie/api',
+      //  apiUrl: 'https://pms-oxymecie.vn/demo-oxymecie/api',
 };
