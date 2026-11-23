@@ -3,7 +3,7 @@
 # (xem .env.example); KHÔNG ghi mật khẩu thật vào tệp này.
 # ════════════════════════════════════════════════════════════════════
 server:
-  port: ${SERVER_PORT:1997}
+  port: ${SERVER_PORT:1998}
   error:
     include-stacktrace: never
     include-message: never
@@ -20,6 +20,9 @@ spring:
     url: ${DB_URL:jdbc:mysql://103.176.178.73:3306/oxymecie?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&connectionTimeZone=UTC}
     username: ${DB_USERNAME:oxymecie}
     password: ${DB_PASSWORD:nXeTnknKXJW6khkY}
+    # url: ${DB_URL:jdbc:mysql://103.176.178.73:3306/oxymecie_demo?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&connectionTimeZone=UTC}
+    # username: ${DB_USERNAME:oxymecie_demo}
+    # password: ${DB_PASSWORD:PrrbaBbaEihcZaKM}
     hikari:
       maximum-pool-size: ${DB_POOL_SIZE:10}
   jpa:
@@ -66,7 +69,7 @@ management:
 app:
   cors:
     # Địa chỉ frontend được gọi API (phân tách dấu phẩy).
-    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:4200,http://pms-oxymecie.vn,https://pms-oxymecie.vn}
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:4200,http://pms-oxymecie.vn,https://pms-oxymecie.vn,,http://demo.pms-oxymecie.vn,https://demo.pms-oxymecie.vn}
   storage:
     # Thư mục lưu nội dung tệp hồ sơ (cần sao lưu cùng database).
     dir: ${APP_STORAGE_DIR:./data/files}
