@@ -7,6 +7,7 @@ import { Auth } from './core/auth';
 import { Perm } from './core/perm';
 import { TT } from './core/trang-thai';
 import { UuTien } from './home/uu-tien';
+import { SamuraiDauKiem } from './shared/samurai-dau-kiem';
 
 interface NavItem {
   path: string;
@@ -28,7 +29,7 @@ interface NavItem {
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, SamuraiDauKiem],
   template: `
     <div class="shell" [class.collapsed]="ui.sideCollapsed()" [class.drawer-open]="ui.drawerOpen()">
       <button type="button" class="scrim" aria-label="Đóng menu" tabindex="-1" (click)="ui.closeDrawer()"></button>
@@ -51,6 +52,7 @@ interface NavItem {
         </div>
       </nav>
       <div class="col">
+      <app-samurai-dau-kiem />
       <header class="topbar">
         <button type="button" class="burger" aria-label="Mở / thu gọn menu" (click)="ui.toggleNav()"><app-icon name="menu" [size]="24" /></button>
         <a class="brand m-brand" routerLink="/" aria-label="Về trang chủ"><img src="brand/logo-oxymecie.png" alt="Oxy Mecie" height="40" /></a>

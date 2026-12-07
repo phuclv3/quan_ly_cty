@@ -1,3 +1,5 @@
+import { signal } from '@angular/core';
+
 export type Theme = 'light' | 'dark' | 'pink';
 export const THEMES: { k: Theme; nhan: string; mo: string }[] = [
   { k: 'light', nhan: 'Sáng', mo: 'Nền trắng, nhấn xanh lá.' },
@@ -26,4 +28,14 @@ export function datTheme(t: Theme, luu = true): void {
 /** Gọi trước khi bootstrap để tránh nháy giao diện. */
 export function khoiTaoTheme(): void {
   datTheme(themeHienTai(), false);
+}
+
+const KEY_SAM = 'app-samurai';
+/** Bật/tắt hoạt cảnh hai samurai đấu kiếm trên thanh trên (mặc định tắt — không hiện gì). Lưu ở localStorage. */
+export const samuraiBat = signal((() => {
+  try { return localStorage.getItem(KEY_SAM) === '1'; } catch { return false; }
+})());
+export function datSamurai(bat: boolean): void {
+  samuraiBat.set(bat);
+  try { localStorage.setItem(KEY_SAM, bat ? '1' : '0'); } catch { /* bỏ qua */ }
 }

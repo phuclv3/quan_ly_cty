@@ -9,9 +9,9 @@ import { fold, pct, viMoment } from '../core/util';
 import { Confirm } from '../shared/confirm';
 import { xuatBanSao } from '../shared/export';
 import { Pager, paginate } from '../shared/pager';
-import { THEMES, Theme, datTheme, themeHienTai } from '../core/theme';
+import { THEMES, Theme, datSamurai, datTheme, samuraiBat, themeHienTai } from '../core/theme';
 
-type Tab = 'tham-so' | 'du-lieu' | 'van-hanh' | 'giao-dien';
+type Tab = 'tham-so' | 'du-lieu' | 'van-hanh' | 'giao-dien' | 'hoat-canh';
 type Kieu = 'pct' | 'int' | 'text' | 'chon';
 
 const THAM_SO: { k: CauHinhKey; nhan: string; kieu: Kieu; hint: string }[] = [
@@ -76,6 +76,7 @@ const BANG: { k: TableKey; nhan: string }[] = [
       @if (coTab('du-lieu')) { <button role="tab" [class.on]="tab() === 'du-lieu'" (click)="setTab('du-lieu')">Dữ liệu</button> }
       @if (coTab('van-hanh')) { <button role="tab" [class.on]="tab() === 'van-hanh'" (click)="setTab('van-hanh')">Vận hành hệ thống</button> }
       <button role="tab" [class.on]="tab() === 'giao-dien'" (click)="setTab('giao-dien')">Giao diện</button>
+      <button role="tab" [class.on]="tab() === 'hoat-canh'" (click)="setTab('hoat-canh')">Hoạt cảnh</button>
     </div>
 
     @switch (tab()) {
@@ -157,6 +158,19 @@ const BANG: { k: TableKey; nhan: string }[] = [
         </div>
       }
 
+      @case ('hoat-canh') {
+        <label class="card" style="display:grid;gap:8px;cursor:pointer;max-width:760px">
+          <span class="row" style="gap:10px;align-items:center">
+            <input type="checkbox" role="switch" [checked]="samurai()" (change)="datSamurai($any($event.target).checked)" />
+            <b>Bật hoạt cảnh võ đường trên thanh trên</b>
+          </span>
+          <span class="sub">
+            Khi bật: võ đường (sàn gỗ, cây, trúc, đèn lồng, cờ, mây trôi) cùng hai samurai chào nhau, biểu diễn côn – kiếm rồi giao đấu quyền cước, phi kiếm, phóng côn…
+            Khi tắt: không hiện gì cả. Chỉ chạy trên màn hình rộng từ 760px và tự tắt nếu hệ điều hành bật "giảm chuyển động". Lưu trên trình duyệt này.
+          </span>
+        </label>
+      }
+
       @case ('van-hanh') {
         <div class="note warn">
           Thao tác ảnh hưởng toàn hệ thống — chỉ tài khoản administrator thấy tab này. Nên xuất bản sao dữ liệu (tab Dữ liệu) trước khi tắt.
@@ -217,6 +231,8 @@ export class CauHinhPage {
     pink: ['#fdf2f6', '#fce8ef', '#e91e78'],
   };
   protected readonly theme = signal<Theme>(themeHienTai());
+  protected readonly samurai = samuraiBat;
+  protected readonly datSamurai = datSamurai;
   protected chonTheme(t: Theme): void {
     datTheme(t);
     this.theme.set(t);
@@ -228,7 +244,7 @@ export class CauHinhPage {
     if (this.store.canView('cauHinh')) out.push('tham-so');
     if (this.store.isGD()) out.push('du-lieu');
     if (this.store.laQuanTri()) out.push('van-hanh');
-    out.push('giao-dien');
+    out.push('giao-dien', 'hoat-canh');
     return out;
   });
   protected readonly tab = computed<Tab>(() => {
