@@ -5,13 +5,14 @@ import { Auth } from './core/auth';
 import { CONG_TY } from './core/cong-ty';
 import { KiemTra } from './shared/kiem-tra';
 import { RongLoading } from './shared/rong-loading';
+import { HoaRoiLoading } from './shared/hoa-roi-loading';
 import { THEMES, Theme, datTheme, themeHienTai } from './core/theme';
 
 /** NT-01: đăng nhập email + mật khẩu (nút hiện/ẩn). Thông báo lỗi chung, không lộ email có tồn tại. */
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, KiemTra, RongLoading],
+  imports: [Icon, KiemTra, RongLoading, HoaRoiLoading],
   styles: `
     .btn-login { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
     .btn-login:disabled { opacity: 1; cursor: progress; filter: saturate(0.85); }
@@ -36,6 +37,8 @@ import { THEMES, Theme, datTheme, themeHienTai } from './core/theme';
       animation: lg-hien 0.25s ease-out both;
     }
     .lg-overlay.toi { --cbg: 10 10 14; --cbg2: 3 3 6; --ctx: #ece8dc; overflow: hidden; }
+    .lg-overlay.hong { --cbg: 255 240 246; --cbg2: 252 222 235; --ctx: #b0135a; overflow: hidden; }
+    .lg-overlay.hong .lg-text { position: relative; z-index: 1; font-size: 18px; text-shadow: 0 0 14px #fff, 0 0 4px #fff; }
     .lg-overlay.toi .lg-text { position: absolute; left: 0; right: 0; bottom: 9%; justify-content: center; z-index: 1; text-shadow: 0 2px 10px #000; }
     @keyframes lg-hien { from { opacity: 0; } }
     .cube-scene { --s: 72px; width: var(--s); height: var(--s); perspective: 600px; position: relative; }
@@ -114,9 +117,11 @@ import { THEMES, Theme, datTheme, themeHienTai } from './core/theme';
         </button>
       </form>
       @if (busy()) {
-        <div class="lg-overlay" [class.toi]="theme() === 'dark'" role="status" aria-live="polite" aria-label="Đang đăng nhập">
+        <div class="lg-overlay" [class.toi]="theme() === 'dark'" [class.hong]="theme() === 'pink'" role="status" aria-live="polite" aria-label="Đang đăng nhập">
           @if (theme() === 'dark') {
             <app-rong-loading />
+          } @else if (theme() === 'pink') {
+            <app-hoa-roi-loading />
           } @else {
             <div class="cube-scene" aria-hidden="true">
               <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
