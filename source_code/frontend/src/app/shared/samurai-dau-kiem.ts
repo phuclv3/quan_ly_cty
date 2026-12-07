@@ -35,13 +35,13 @@ export class SamuraiDauKiem implements OnDestroy {
     if (!ctx) return;
 
     type Bay = { l: number; r: number; t: number; b: number };
-    type Tt = 'idle' | 'run' | 'air' | 'slash' | 'throw' | 'hurt' | 'smoke' | 'block' | 'airslash' | 'luot' | 'da' | 'quyen' | 'dien' | 'chieu' | 'trinh' | 'phikiem' | 'phicon';
+    type Tt = 'idle' | 'run' | 'air' | 'slash' | 'throw' | 'hurt' | 'smoke' | 'block' | 'airslash' | 'luot' | 'da' | 'quyen' | 'dien' | 'chieu' | 'trinh' | 'phikiem' | 'phicon' | 'nhulai' | 'voanh' | 'tho';
     interface Vo {
       x: number; y: number; vx: number; vy: number; face: 1 | -1; dir: number; ground: boolean;
       st: Tt; t: number; rot: number; flip: number; ph: number; role: 'duoi' | 'chay';
       think: number; cdThrow: number; cdSlash: number; cdSp: number; flash: number; hit: boolean; blocked: boolean;
       gi: string; hakama: string; obi: string; band: string; skin: string; tuoc: boolean;
-      /** slash: 0 xéo xuống · 1 ngang · 2 hất lên · 3 xoáy 360° · 5 đâm; da: 0 đá thẳng · 1 toàn phong cước · 2 phi thân đá · 3 quét chân · 4 đá lộn ngược */ kieu: number; quay: number; xoay: number; combo: number; cdBd: number; hits: number; con: boolean;
+      /** slash: 0 xéo xuống · 1 ngang · 2 hất lên · 3 xoáy 360° · 5 đâm; da: 0 đá thẳng · 1 toàn phong cước · 2 phi thân đá · 3 quét chân · 4 đá lộn ngược */ kieu: number; quay: number; xoay: number; combo: number; cdBd: number; hits: number; con: boolean; stun: number; met: number;
     }
 
     const G = 1500, SC = 1.15;
@@ -79,7 +79,7 @@ export class SamuraiDauKiem implements OnDestroy {
 
     const moi = (gi: string, hakama: string, obi: string, band: string): Vo => ({
       x: 0, y: 0, vx: 0, vy: 0, face: 1, dir: 0, ground: true, st: 'idle', t: 0, rot: 0, flip: 0, ph: 0, role: 'duoi',
-      think: 0.3, cdThrow: 6, cdSlash: 0.6, cdSp: 2, flash: 0, hit: false, blocked: false, gi, hakama, obi, band, skin: '#f1c9a0', tuoc: false, kieu: 0, quay: 0, xoay: 0, combo: 0, cdBd: 4, hits: 0, con: false,
+      think: 0.3, cdThrow: 6, cdSlash: 0.6, cdSp: 2, flash: 0, hit: false, blocked: false, gi, hakama, obi, band, skin: '#f1c9a0', tuoc: false, kieu: 0, quay: 0, xoay: 0, combo: 0, cdBd: 4, hits: 0, con: false, stun: 0, met: 0,
     });
     const A = moi('#2b2f3a', '#c01a30', '#f2c14e', '#ef2b4d');
     const B = moi('#f3f6fa', '#0f8f84', '#1e293b', '#19c3b2');
@@ -95,11 +95,11 @@ export class SamuraiDauKiem implements OnDestroy {
       A.x = gl + Math.min(40, (gr - gl) * 0.2); B.x = gr - Math.min(40, (gr - gl) * 0.2);
       A.y = B.y = nenY; A.face = 1; B.face = -1; A.role = 'duoi'; B.role = 'chay';
       for (const v of vo) { v.vx = v.vy = 0; v.ground = true; v.st = 'idle'; v.rot = 0; v.flip = 0; v.blocked = false; }
-      mo.p = 0; mo.t = 0; mo.init = false; mo.done = false; A.dir = 1; B.dir = 1; duelT = 0; duelCd = 1.5; bong.length = 0;
+      mo.p = 0; mo.t = 0; mo.init = false; mo.done = false; A.dir = 1; B.dir = 1; duelT = 0; duelCd = 1.5; bong.length = 0; nl.on = false; kim.length = 0; rung = 0; cdNL = 12; cdVA = 8;
     };
 
     // ── hiệu ứng ──
-    interface Phitieu { x: number; y: number; vx: number; vy: number; rot: number; ch: Vo; kep: number; song: number; vet: { x: number; y: number }[] }
+    interface Phitieu { x: number; y: number; vx: number; vy: number; rot: number; ch: Vo; kep: number; song: number; vet: { x: number; y: number }[]; mui?: boolean }
     interface Vet { x: number; y: number; face: number; t: number; mau: string; nghieng: number; kieu: number }
     interface Tia { x: number; y: number; t: number; lon?: boolean }
     interface Bong { v: Vo; t: number }
@@ -110,7 +110,13 @@ export class SamuraiDauKiem implements OnDestroy {
     // phi kiếm: kiếm của người lam rời tay, bay đuổi theo người cầm côn; bị côn đỡ rồi quay về tay
     interface KB { x: number; y: number; vx: number; vy: number; ang: number; pha: 0 | 1 | 2; t: number; u: number; ch: Vo; dich: Vo; lech: number; loai: 0 | 1; sp: number; vet: { x: number; y: number }[] }
     const bays: KB[] = []; // vũ khí đang bay: kiếm (loai 0) hoặc hai nửa côn đỏ (loai 1)
-    let cdPhi = 6, cdPhiCon = 8;
+    let cdPhi = 6, cdPhiCon = 8, cdNL = 12, cdVA = 8, rung = 0;
+    const VA_T = [0.3, 0.5, 0.7, 0.9, 1.1, 1.35]; // Vô Ảnh Cước: thời điểm từng cú đá
+    // Như Lai Thần Chưởng: người cầm kiếm chắp tay vận công → bàn tay Phật khổng lồ giáng từ trời xuống
+    interface Kim { x: number; y: number; vx: number; vy: number; g: number; t: number; life: number; r: number; loai: 0 | 1 | 2 | 3 | 4 }
+    const kim: Kim[] = [];
+    const nl = { on: false, t: 0, x: 0, ch: null as unknown as Vo, hit: false, nut: [] as { x: number; y: number }[][] };
+    const NL_R = 125, NL_HIT = 1.72;
     let chuyenT = 0, cdChuyen = 40; // thỉnh thoảng (5 giây mỗi 35–60 giây) mới cho nhảy ra các ô trên thanh; còn lại giao đấu trên sàn võ đường
     const dangBay = (v: Vo) => bays.some((k) => k.ch === v);
     const pt: Phitieu[] = [], vet: Vet[] = [], tia: Tia[] = [], khoi: Khoi[] = [], chu: Chu[] = [], bong: Bong[] = [];
@@ -124,6 +130,7 @@ export class SamuraiDauKiem implements OnDestroy {
 
     const doiThu = (v: Vo) => (v === A ? B : A);
     const bi = (n: Vo, tu: Vo, huong: number, hat = false) => {
+      if (n.st === 'nhulai') return; // đang thi triển Như Lai Thần Chưởng: không thể bị phá
       n.st = 'hurt'; n.t = 0; n.vx = huong * (hat ? 120 : 175); n.ground = false; n.flash = 0.3; n.rot = 0; n.flip = 0; n.dir = 0;
       n.vy = -Math.min(hat ? 430 : 210, Math.sqrt(2 * G * Math.max(30, n.y - 22))); n.quay = hat ? huong : 0; // bị hất lên thì xoay vòng trên không
       toe(n.x, n.y - 18); noi(n, chon(['Hự!', 'Á!', 'Ối!', 'Hức!']));
@@ -240,6 +247,13 @@ export class SamuraiDauKiem implements OnDestroy {
       if (duelT <= 0 && duelCd <= 0 && v.ground && e.ground && ad < 90 && Math.random() < 0.7) { duelT = rd(9, 14); duelCd = rd(1.2, 2.5); noi(v, 'Đấu!'); }
       if (v === A && !bays.length && cdPhiCon <= 0 && mo.p >= 4 && v.ground && ad > 90 && ad < 300 && Math.random() < 0.35) { v.face = dir as 1 | -1; cdPhiCon = rd(9, 15); bat(v, 'phicon'); noi(v, 'Tách côn!'); return; }
       if (v === B && !bays.length && cdPhi <= 0 && mo.p >= 4 && v.ground && ad > 80 && ad < 300 && Math.random() < 0.35) { v.face = dir as 1 | -1; cdPhi = rd(8, 14); bat(v, 'phikiem'); noi(v, 'Ngự kiếm!'); return; }
+      if (v === B && !nl.on && A.st !== 'voanh' && !bays.length && cdNL <= 0 && mo.p >= 4 && v.ground && e.st !== 'smoke' && ad > 60 && ad < 330 && Math.random() < 0.3) {
+        v.face = dir as 1 | -1; cdNL = rd(22, 34); bat(v, 'nhulai'); noi(v, 'Như Lai Thần Chưởng!');
+        nl.on = true; nl.t = 0; nl.x = e.x; nl.ch = v; nl.hit = false; nl.nut = []; return;
+      }
+      if (v === A && cdVA <= 0 && !nl.on && !bays.length && mo.p >= 4 && v.ground && e.ground && (e.st === 'idle' || e.st === 'run') && ad > 70 && ad < 320 && Math.random() < 0.3) {
+        v.face = dir as 1 | -1; cdVA = rd(20, 30); bat(v, 'voanh'); noi(v, 'Vô Ảnh Cước!'); return;
+      }
       if (duelT > 0 && v.ground && e.ground && ad < 170) { giaoTranh(v, e, dir, ad); return; }
       // chạy xa / dồn vào góc → lộn qua đầu đối thủ
       if (v.role === 'chay' && ad < 70 && ((v.x < aL + 30 && dir < 0) || (v.x > aR - 30 && dir > 0)) && v.ground) {
@@ -285,7 +299,7 @@ export class SamuraiDauKiem implements OnDestroy {
     };
 
     const capNhat = (v: Vo, e: Vo, dt: number) => {
-      v.t += dt; v.cdBd -= dt; v.cdThrow -= dt; v.cdSlash -= dt; v.cdSp -= dt; v.flash -= dt; v.ph += dt * 13;
+      v.t += dt; v.cdBd -= dt; v.cdThrow -= dt; v.cdSlash -= dt; v.cdSp -= dt; v.flash -= dt; v.ph += dt * 13; v.stun -= dt; v.met -= dt;
       const huong = Math.sign(e.x - v.x) || 1;
       if (v.st !== 'slash' && v.st !== 'da' && v.st !== 'quyen' && v.st !== 'chieu' && v.st !== 'trinh') v.xoay = 0;
       switch (v.st) {
@@ -377,6 +391,42 @@ export class SamuraiDauKiem implements OnDestroy {
           if (v.t > 5) { for (let i = bays.length - 1; i >= 0; i--) if (bays[i].ch === v) bays.splice(i, 1); v.st = 'idle'; v.think = 0.1; }
           break;
         }
+        case 'voanh': { // lao như chớp, đá liên hoàn từ nhiều hướng — đối phương đỡ được hết
+          v.vx = 0; v.face = huong as 1 | -1;
+          if (v.hits === 0 && v.t % 0.04 < dt) lua.push({ x: v.x + rd(-14, 14), y: v.y - rd(4, 30), t: 0, vx: rd(-60, 60), vy: rd(-40, 10), r: rd(3.5, 6), loai: 1, a: rd(0, 6) });
+          if (v.hits < 6 && v.t >= VA_T[v.hits]) {
+            if (!e.ground || e.st === 'smoke' || e.st === 'hurt') { v.st = 'idle'; v.think = 0.1; break; }
+            const last = v.hits === 5, side = v.hits % 2 ? 1 : -1, ox = v.x;
+            let nx = e.x + side * 30; if (nx < aL || nx > aR) nx = e.x - side * 30; nx = clamp(nx, tL, tR);
+            for (let j = 1; j <= 5; j++) bong.push({ v: { ...v, x: lerp(ox, nx, j / 5) }, t: 0 }); // tàn ảnh dọc đường lao
+            v.x = nx; v.face = (Math.sign(e.x - nx) || 1) as 1 | -1; const fx = v.face; v.hits++;
+            const px = v.x + fx * 24, py = v.y - 20;
+            vet.push({ x: v.x + fx * 14, y: py, face: fx, t: 0, mau: v.band, nghieng: 0, kieu: 6 }); vet.push({ x: v.x, y: py, face: fx, t: 0, mau: v.band, nghieng: 0, kieu: 4 });
+            toe(px + fx * 8, py, last); if (last) toe(px + fx * 8, py + 4, true);
+            for (let j = 0; j < 5; j++) lua.push({ x: px - fx * rd(0, 20), y: py + rd(-10, 10), t: 0, vx: -fx * rd(40, 120), vy: rd(-30, 30), r: rd(3.5, 6.5), loai: 1, a: rd(-0.5, 0.5) });
+            bui(v.x - fx * 4, v.y - 2, 3); rung = Math.max(rung, last ? 0.9 : 0.35);
+            e.face = -fx as 1 | -1; e.st = 'block'; e.t = 0; e.dir = 0; e.vx = fx * 50;
+            if (v.hits % 2 === 1) noi(e, 'Keng!');
+            if (last) { e.met = 2.6; e.vx = fx * 340; }
+          }
+          if (v.t > 1.9) { v.st = 'idle'; v.think = 0.3; }
+          break;
+        }
+        case 'tho': { // thở hổn hển sau khi đỡ liên hoàn cước
+          v.vx *= 0.86;
+          if (v.t % 0.22 < dt) kim.push({ x: v.x + v.face * 4, y: v.y - 40, vx: rd(-30, 30), vy: -rd(60, 110), g: 500, t: 0, life: 0.6, r: rd(1.2, 1.9), loai: 3 });
+          if (v.t % 0.4 < dt) kim.push({ x: v.x + v.face * 9, y: v.y - 30, vx: v.face * rd(20, 40), vy: -rd(5, 15), g: 0, t: 0, life: 0.6, r: 3, loai: 4 });
+          if (!(v.hits & 1) && v.t > 0.1) { v.hits |= 1; noi(v, 'Hộc... hộc...'); }
+          if (!(v.hits & 2) && v.t > 1.3) { v.hits |= 2; noi(v, 'Phù... phù...'); }
+          if (v.met <= 0) { v.st = 'idle'; v.think = 0.3; }
+          break;
+        }
+        case 'nhulai': {
+          v.vx = 0; v.face = huong as 1 | -1;
+          for (const [i, tm, tx] of [[0, 1.95, 'Ha ha ha!'], [1, 2.5, 'Ha ha ha ha!'], [2, 3.05, 'Haha!']] as [number, number, string][]) if (v.t >= tm && !(v.hits & (1 << i))) { v.hits |= 1 << i; noi(v, tx); }
+          if (v.t > 3.6) { v.st = 'idle'; v.think = 0.1; }
+          break;
+        }
         case 'phicon': { // phóng côn đỏ, tách đôi thành hai nửa bay vào đối thủ
           v.vx = 0; v.face = huong as 1 | -1;
           if (v.t >= 0.4 && !v.hit) {
@@ -453,19 +503,25 @@ export class SamuraiDauKiem implements OnDestroy {
           if (v.t >= 0.1 && !v.hit) {
             v.hit = true;
             const sx = v.x + v.face * 10, sy = v.y - 24, tx = e.x, ty = e.y - 17, L = Math.hypot(tx - sx, ty - sy) || 1;
-            pt.push({ x: sx, y: sy, vx: ((tx - sx) / L) * 440, vy: ((ty - sy) / L) * 440, rot: 0, ch: v, kep: 0, song: 3, vet: [] });
-            noi(v, 'Phi tiêu!');
+            if (v.con) { // người cầm côn: ba mũi tên bay thẳng, hơi tỏa quạt
+              const a0 = Math.atan2(ty - sy, tx - sx);
+              for (const d of [-0.07, 0, 0.07]) pt.push({ x: sx, y: sy, vx: Math.cos(a0 + d) * 520, vy: Math.sin(a0 + d) * 520, rot: a0 + d, ch: v, kep: 0, song: 3, vet: [], mui: true });
+              noi(v, 'Tam tiễn!');
+            } else {
+              pt.push({ x: sx, y: sy, vx: ((tx - sx) / L) * 440, vy: ((ty - sy) / L) * 440, rot: 0, ch: v, kep: 0, song: 3, vet: [] });
+              noi(v, 'Phi tiêu!');
+            }
           }
           v.vx = 0;
           if (v.t > 0.28) { v.st = 'idle'; v.think = 0.1; }
           break;
         case 'block':
-          if (v.t > 0.24) { v.st = 'idle'; v.think = 0.1; }
+          if (v.t > 0.24) { if (v.met > 0.3) { v.st = 'tho'; v.t = 0; v.hits = 0; } else { v.st = 'idle'; v.think = 0.1; } }
           v.vx *= 0.9;
           break;
         case 'hurt':
           if (v.quay && !v.ground) v.rot += v.quay * (Math.PI * 2 / 0.7) * dt;
-          if (v.t > 0.44 && v.ground) { v.st = 'idle'; v.think = 0.15; v.quay = 0; }
+          if (v.t > 0.44 && v.ground && v.stun <= 0) { v.quay = 0; if (v.met > 0.3) { v.st = 'tho'; v.t = 0; v.hits = 0; } else { v.st = 'idle'; v.think = 0.15; } }
           break;
         case 'smoke':
           if (v.t >= 0.15 && !v.hit) {
@@ -577,16 +633,49 @@ export class SamuraiDauKiem implements OnDestroy {
         if (k.t % 0.03 < dt) lua.push({ x: k.x, y: k.y, t: 0, vx: rd(-20, 20), vy: rd(-20, 20), r: rd(3, 5.5), loai: k.loai ? 0 : 1, a: rd(0, 6) });
       }
     };
+    const capNhatNL = (dt: number) => {
+      for (let i = kim.length - 1; i >= 0; i--) { const k = kim[i]; k.t += dt; k.vy += k.g * dt; k.x += k.vx * dt; k.y += k.vy * dt; if (k.t > k.life || (k.loai === 1 && k.y > nenY + 6)) kim.splice(i, 1); }
+      if (!nl.on) return;
+      const c = nl.ch; nl.t += dt;
+      if (c.st !== 'nhulai' && nl.t < 3.55) { c.st = 'nhulai'; c.t = nl.t; c.vx = 0; } // không thể bị phá: bị chạm sang trạng thái khác cũng trở lại thế thi triển
+      if (!nl.hit) {
+        if (nl.t < 1.2) nl.x += (doiThu(c).x - nl.x) * Math.min(1, dt * 6); // bàn tay dò theo mục tiêu, rồi khóa vị trí
+        if (nl.t < 1.4) {
+          const n = nl.t < 0.9 ? 3 : 1;
+          for (let i = 0; i < n; i++) { // tụ khí vàng hút vào người
+            const a = rd(0, Math.PI * 2), r = rd(36, 70), cx = c.x, cy = c.y - 22, life = 0.4;
+            kim.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * 0.7, vx: -Math.cos(a) * r / life, vy: -Math.sin(a) * r * 0.7 / life, g: 0, t: 0, life, r: rd(1.2, 2.2), loai: 0 });
+          }
+        }
+        if (nl.t >= NL_HIT) { // bàn tay giáng xuống
+          nl.hit = true; rung = 1; const gy = nenY;
+          for (const f of vo) {
+            if (f === c || f.st === 'smoke' || Math.abs(f.x - nl.x) > NL_R) continue;
+            const hg = Math.sign(f.x - nl.x) || -c.face;
+            bi(f, c, hg, true); f.vx = hg * (170 + (1 - Math.abs(f.x - nl.x) / NL_R) * 160); f.stun = 1.7; f.met = 4.2; f.t = 0; // choáng rồi thở hổn hển
+          }
+          for (const hg of [-1, 1]) for (let j = 0; j < 3; j++) { // vết nứt lan ra hai bên mặt đất
+            let x = nl.x, y = gy + 1 + j * 2.5; const pl = [{ x, y }];
+            for (let i = 0; i < 9; i++) { x += hg * rd(7, 14); y = gy + 1 + j * 2.5 + rd(-1.5, 3.5); pl.push({ x, y }); }
+            nl.nut.push(pl);
+          }
+          for (let i = 0; i < 26; i++) kim.push({ x: nl.x + rd(-NL_R * 0.5, NL_R * 0.5), y: gy - 2, vx: rd(-170, 170), vy: -rd(120, 340), g: 900, t: 0, life: 0.9, r: rd(1.2, 2.8), loai: 1 });
+          for (let i = 0; i < 18; i++) { const hg = i % 2 ? 1 : -1; kim.push({ x: nl.x + rd(-14, 14), y: gy - 2, vx: hg * rd(50, 190), vy: -rd(4, 26), g: 0, t: 0, life: 0.8, r: rd(4, 8), loai: 2 }); }
+          for (let i = 0; i < 34; i++) { const a = -rd(0.1, Math.PI - 0.1), sp = rd(80, 260); kim.push({ x: nl.x, y: gy - 6, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 260, t: 0, life: 0.7, r: rd(1.4, 2.6), loai: 0 }); }
+          noi(c, 'Chấn!');
+        }
+      } else if (nl.t > 3.6) nl.on = false;
+    };
     const capNhatPhuTro = (dt: number) => {
-      capNhatKiemBay(dt);
+      capNhatKiemBay(dt); capNhatNL(dt);
       for (let i = pt.length - 1; i >= 0; i--) {
         const s = pt[i];
         s.song -= dt;
         if (s.kep > 0) { s.kep -= dt; if (s.kep <= 0 || s.song <= 0) pt.splice(i, 1); continue; }
         s.vet.push({ x: s.x, y: s.y }); if (s.vet.length > 6) s.vet.shift();
-        s.x += s.vx * dt; s.y += s.vy * dt; s.rot += 26 * dt;
+        s.x += s.vx * dt; s.y += s.vy * dt; if (!s.mui) s.rot += 26 * dt;
         const dich = doiThu(s.ch);
-        if (dich.st !== 'smoke' && Math.hypot(s.x - dich.x, s.y - (dich.y - 17)) < 11) {
+        if (dich.st !== 'smoke' && !(s.mui && dich.st === 'hurt') && Math.hypot(s.x - dich.x, s.y - (dich.y - 17)) < 11) {
           if (dich.flip !== 0 && !dich.ground) { noi(dich, 'Né!'); } else if (dich.st === 'block') { toe(s.x, s.y); noi(dich, 'Keng!'); s.vx *= -0.4; s.vy = -80; s.song = 0.4; continue; }
           else bi(dich, s.ch, Math.sign(s.vx) || 1);
           if (dich.st === 'hurt') { pt.splice(i, 1); continue; }
@@ -758,6 +847,26 @@ export class SamuraiDauKiem implements OnDestroy {
         else { t1 = v.t < 0.12 ? lerp(0.8, 2.9, v.t / 0.12) : v.t < 0.34 ? 2.9 : 1.0; k1 = 0.05; t2 = -0.1; k2 = 0.1; lean = -0.4; }
       }
       if (v.st === 'phikiem' || v.st === 'phicon') { t1 = 0.9; t2 = -0.8; k1 = 0.25; k2 = 0.3; lean = 0.3; }
+      let nlTay: [number, number] | null = null; // Như Lai Thần Chưởng: hai tay luôn khép lại với nhau
+      if (v.st === 'nhulai') {
+        const u = v.t; t1 = 0.65; t2 = -0.65; k1 = 0.35; k2 = 0.35;
+        lean = u < 0.9 ? -0.04 : u < 1.5 ? -0.2 : u < 1.9 ? 0.28 : -0.22 + Math.sin(u * 20) * 0.06; // sau chiêu: ngửa người cười
+        nlTay = u < 0.35 ? [lerp(0.5, 0.95, mem(u / 0.35)), lerp(0, -0.6, mem(u / 0.35))]
+          : u < 0.9 ? [0.95 + Math.sin(u * 45) * 0.03, -0.6]
+          : u < 1.3 ? [lerp(0.95, -1.45, mem((u - 0.9) / 0.4)), lerp(-0.6, -1.57, mem((u - 0.9) / 0.4))]
+          : u < 1.5 ? [-1.45, -1.57]
+          : u < 1.9 ? [lerp(-1.45, 0.15, mem((u - 1.5) / 0.2)), lerp(-1.57, 0.05, mem((u - 1.5) / 0.2))]
+          : [lerp(0.15, 0.6, mem((u - 1.9) / 0.2)), lerp(0.05, 2.3, mem((u - 1.9) / 0.2))]; // chống nạnh
+      }
+      if (v.st === 'voanh') {
+        const dK = v.t - (v.hits > 0 ? VA_T[v.hits - 1] : 0), k = v.hits === 0 ? -1 : v.hits === 6 ? 1 : (v.hits - 1) % 3 === 2 ? 2 : (v.hits - 1) % 3;
+        if (k < 0) { t1 = 0.9; t2 = -0.9; k1 = 0.5; k2 = 0.5; lean = 0.4; }
+        else if (dK > 0.17) { t1 = 0.5; k1 = 0.9; t2 = -0.1; k2 = 0.1; lean = 0; }
+        else if (k === 0) { t1 = 1.5; k1 = 0.05; t2 = -0.2; k2 = 0.1; lean = -0.18; }
+        else if (k === 1) { t1 = 2.3; k1 = 0.05; t2 = -0.1; k2 = 0.1; lean = -0.4; }
+        else { t1 = 1.9; k1 = 0.9; t2 = -0.2; k2 = 0.1; lean = -0.25; }
+      }
+      if (v.st === 'tho') { t1 = 0.55; t2 = -0.45; k1 = 0.7; k2 = 0.6; lean = 0.5 + Math.sin(v.t * 13) * 0.05; nlTay = [1.15, 1.3]; } // chống tay lên gối, vai nhấp nhô
       if (v.st === 'quyen') { t1 = 0.8; t2 = -0.75; k1 = 0.2; k2 = 0.3; lean = v.kieu === 1 || v.kieu === 5 ? 0.15 : v.kieu === 3 ? -0.05 : 0.32; if (v.kieu === 3) { t1 = 0.65; t2 = -0.6; k1 = 0.6; k2 = 0.6; } }
       if (v.st === 'dien') {
         const k = v.kieu;
@@ -794,7 +903,8 @@ export class SamuraiDauKiem implements OnDestroy {
       const sau = v.st === 'run' ? 1.45 - Math.sin(ph) * 0.9 : v.st === 'hurt' ? 0.4 : v.st === 'throw' ? 2.2 : 1.45;
       const q5 = v.st === 'quyen' && v.kieu === 5 ? lerp(-1.3, 0.05, mem(v.t / 0.15)) : undefined;
       const s1 = Q?.sau ?? q5 ?? sau;
-      tayCh(vai.x, vai.y, s1, Q?.sau !== undefined ? (Q.sau2 ?? Q.sau - 0.5) : q5 ?? sau - 0.5);
+      if (nlTay) tayCh(vai.x, vai.y, nlTay[0], nlTay[1]);
+      else tayCh(vai.x, vai.y, s1, Q?.sau !== undefined ? (Q.sau2 ?? Q.sau - 0.5) : q5 ?? sau - 0.5);
       chan(t2, k2);
       // thân + đai
       chi(hx, hy, co.x, co.y, 6.6, v.gi);
@@ -827,6 +937,8 @@ export class SamuraiDauKiem implements OnDestroy {
         else { kA = lerp(-2.5, 1.05, s); a1 = kA - 0.25; a2 = kA; }
       }
       else if (v.st === 'phicon') { if (v.t < 0.4) { a1 = lerp(-2.3, 0.05, mem(v.t / 0.4)); a2 = a1; kA = a1; } else { a1 = 0.05; a2 = 0.05; kA = 0; } }
+      else if (v.st === 'voanh') { kA = -1; a1 = -0.6; a2 = -1; vaoVo = true; }
+      else if (nlTay) { a1 = nlTay[0]; a2 = nlTay[1]; vaoVo = true; }
       else if (v.st === 'phikiem') { if (v.t < 0.35) { a1 = lerp(-1.7, 0.05, mem(v.t / 0.35)); a2 = a1; kA = a1; } else { a1 = 0.05; a2 = 0.05; kA = 0; } }
       else if (Q) { a1 = Q.a1 ?? 0; a2 = Q.a2 ?? a1; if (Q.kiem !== undefined) kA = Q.kiem; else vaoVo = true; }
       else if (v.st === 'quyen') {
@@ -985,6 +1097,14 @@ export class SamuraiDauKiem implements OnDestroy {
         // vệt mờ phía sau
         s.vet.forEach((p, i) => { ctx.fillStyle = `rgba(120,128,142,${(i / 6) * 0.35})`; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill(); });
         const al = s.kep > 0 ? Math.min(1, s.kep / 0.5) : 1;
+        if (s.mui) { // mũi tên: thân gỗ, đầu thép nhọn, lông vũ đỏ
+          ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.globalAlpha = al; ctx.lineCap = 'round';
+          ctx.strokeStyle = 'rgba(14,16,28,0.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-11, 0); ctx.lineTo(9, 0); ctx.stroke();
+          ctx.strokeStyle = '#b07a3c'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-11, 0); ctx.lineTo(9, 0); ctx.stroke();
+          ctx.fillStyle = '#d9dee6'; ctx.strokeStyle = '#1a1d26'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(7, -3); ctx.lineTo(8.5, 0); ctx.lineTo(7, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#e0364f'; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-11, 0); ctx.lineTo(-15, sg * 3.2); ctx.lineTo(-7, sg * 0.4); ctx.closePath(); ctx.fill(); }
+          ctx.restore(); continue;
+        }
         ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.kep > 0 ? 0.6 : s.rot); ctx.globalAlpha = al;
         ctx.beginPath();
         for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2, r = k % 2 ? 2.2 : 6.2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
@@ -1003,6 +1123,7 @@ export class SamuraiDauKiem implements OnDestroy {
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, 16, 0, Math.PI * 2); ctx.fill();
         }
       }
+      veNL();
       ctx.font = '800 12px "Be Vietnam Pro", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
       for (const c of chu) {
         const u = c.t / 0.55; ctx.globalAlpha = 1 - u * u;
@@ -1012,6 +1133,89 @@ export class SamuraiDauKiem implements OnDestroy {
       ctx.globalAlpha = 1;
     };
 
+
+
+    // ── Như Lai Thần Chưởng: hào quang, bàn tay Phật, sóng xung kích, nứt đất, bụi, sao choáng ──
+    const veTayPhat = (x: number, tip: number, s: number, al: number, t: number) => {
+      ctx.save(); ctx.translate(x, tip); ctx.scale(s, s); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const gb = ctx.createLinearGradient(0, -300, 0, -78); gb.addColorStop(0, 'rgba(255,230,140,0)'); gb.addColorStop(1, 'rgba(255,214,100,0.85)');
+      ctx.fillStyle = gb; ctx.fillRect(-17, -300, 34, 224); // cánh tay / tia sáng từ trời
+      const ga = ctx.createRadialGradient(0, -40, 4, 0, -40, 78); ga.addColorStop(0, 'rgba(255,236,150,0.6)'); ga.addColorStop(1, 'rgba(255,200,60,0)');
+      ctx.fillStyle = ga; ctx.beginPath(); ctx.arc(0, -40, 78, 0, Math.PI * 2); ctx.fill();
+      const gv = ctx.createLinearGradient(-28, 0, 28, 0); gv.addColorStop(0, '#fff0b0'); gv.addColorStop(0.5, '#ffc93c'); gv.addColorStop(1, '#c9890f');
+      const ngon = (x0: number, y0: number, y1: number, w: number) => {
+        ctx.strokeStyle = 'rgba(122,72,8,0.95)'; ctx.lineWidth = w + 3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+        ctx.strokeStyle = gv; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,250,210,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0 - w * 0.22, y0 + 2); ctx.lineTo(x0 - w * 0.22, y1 - 2); ctx.stroke();
+      };
+      const dai = [-18, -6.5, 6.5, 18], len = [31, 40, 42, 34];
+      dai.forEach((fx, i) => ngon(fx, -42, -42 + len[i] - 5.5, 11));
+      ctx.strokeStyle = 'rgba(122,72,8,0.95)'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(-26, -62); ctx.lineTo(-40, -40); ctx.stroke(); // ngón cái
+      ctx.strokeStyle = gv; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(-26, -62); ctx.lineTo(-40, -40); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-26, -82); ctx.lineTo(26, -82); ctx.quadraticCurveTo(32, -82, 32, -74); ctx.lineTo(30, -46); ctx.quadraticCurveTo(29, -40, 22, -40); ctx.lineTo(-22, -40); ctx.quadraticCurveTo(-29, -40, -30, -46); ctx.lineTo(-32, -74); ctx.quadraticCurveTo(-32, -82, -26, -82); ctx.closePath();
+      ctx.fillStyle = gv; ctx.fill(); ctx.strokeStyle = 'rgba(122,72,8,0.95)'; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.save(); ctx.translate(0, -61); ctx.rotate(t * 0.9); // hoa sen trên lòng bàn tay
+      ctx.strokeStyle = 'rgba(150,90,10,0.9)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,248,205,0.9)';
+      for (let i = 0; i < 8; i++) { ctx.save(); ctx.rotate((i / 8) * Math.PI * 2); ctx.beginPath(); ctx.ellipse(0, -7.5, 2.6, 5.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); }
+      ctx.beginPath(); ctx.arc(0, 0, 2.4, 0, Math.PI * 2); ctx.fillStyle = '#c9890f'; ctx.fill();
+      ctx.restore();
+      ctx.restore();
+    };
+    const veNL = () => {
+      for (const k of kim) {
+        const u = k.t / k.life;
+        if (k.loai === 0) { const a = Math.sin(Math.PI * Math.min(1, u)); ctx.fillStyle = `rgba(255,222,100,${0.9 * a})`; ctx.beginPath(); ctx.arc(k.x, k.y, k.r * 1.8, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = `rgba(255,255,225,${a})`; ctx.beginPath(); ctx.arc(k.x, k.y, k.r * 0.8, 0, Math.PI * 2); ctx.fill(); }
+        else if (k.loai === 1) { ctx.fillStyle = `rgba(112,76,40,${1 - u * 0.6})`; ctx.fillRect(k.x - k.r, k.y - k.r, k.r * 2, k.r * 1.6); }
+        else if (k.loai === 3) { ctx.fillStyle = `rgba(120,200,255,${0.9 * (1 - u)})`; ctx.beginPath(); ctx.ellipse(k.x, k.y, k.r * 0.7, k.r * 1.2, 0, 0, Math.PI * 2); ctx.fill(); }
+        else if (k.loai === 4) { ctx.fillStyle = `rgba(235,240,248,${0.7 * (1 - u)})`; ctx.strokeStyle = `rgba(150,160,180,${0.5 * (1 - u)})`; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.arc(k.x, k.y, k.r + u * 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+        else { ctx.fillStyle = `rgba(206,180,132,${0.55 * (1 - u)})`; ctx.beginPath(); ctx.arc(k.x, k.y - u * 8, k.r + u * 10, 0, Math.PI * 2); ctx.fill(); }
+      }
+      for (const f of vo) { // sao choáng quay quanh đầu
+        if (f.stun <= 0 || !f.ground) continue;
+        for (let i = 0; i < 3; i++) {
+          const a = performance.now() / 120 + i * 2.094, sx = f.x + Math.cos(a) * 10, sy = f.y - 47 + Math.sin(a) * 3;
+          ctx.fillStyle = '#ffd23c'; ctx.strokeStyle = 'rgba(150,90,10,0.9)'; ctx.lineWidth = 0.8; ctx.beginPath();
+          for (let j = 0; j < 8; j++) { const b = (j / 8) * Math.PI * 2, r = j % 2 ? 1.5 : 3.6; ctx.lineTo(sx + Math.cos(b) * r, sy + Math.sin(b) * r); }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+      }
+      if (!nl.on) return;
+      const t = nl.t, c = nl.ch;
+      if (t < 2.6) { // hào quang vàng quanh người thi triển
+        const k = t < 0.3 ? t / 0.3 : t > 2.1 ? (2.6 - t) / 0.5 : 1, R = (t < 0.9 ? 30 : 44) + Math.sin(t * 14) * 3, cx = c.x, cy = c.y - 22;
+        const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, R * 1.5); g.addColorStop(0, `rgba(255,244,170,${0.28 * k})`); g.addColorStop(0.55, `rgba(255,200,60,${0.2 * k})`); g.addColorStop(1, 'rgba(255,190,40,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 2.2); ctx.strokeStyle = `rgba(255,225,110,${0.6 * k})`; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+        for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, r2 = R * (1.25 + 0.35 * (i % 2)); ctx.beginPath(); ctx.moveTo(Math.cos(a) * R * 0.75, Math.sin(a) * R * 0.75); ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); ctx.stroke(); }
+        ctx.restore();
+        ctx.strokeStyle = `rgba(255,238,160,${0.75 * k})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(cx, cy, R * 0.95, 0, Math.PI * 2); ctx.stroke();
+      }
+      if (t > 0.9 && t < 2.8) { // bàn tay Phật: hiện dần trên trời → giáng xuống → mờ dần
+        const hien = clamp((t - 0.9) / 0.5, 0, 1), roi = clamp((t - 1.4) / 0.32, 0, 1), mo_ = clamp(1 - (t - 2.2) / 0.55, 0, 1);
+        const s = clamp((nenY - 4) / 82, 0.6, 1.3), tip = lerp(24 + Math.sin(t * 10) * 1.5, nenY + 3, roi * roi);
+        veTayPhat(nl.x, tip, s, hien * mo_, t);
+      }
+      if (nl.hit) {
+        const u = t - NL_HIT, gy = nenY;
+        if (u < 0.4) { const a = 1 - u / 0.4, g = ctx.createRadialGradient(nl.x, gy - 8, 0, nl.x, gy - 8, 170); g.addColorStop(0, `rgba(255,248,200,${0.85 * a})`); g.addColorStop(1, 'rgba(255,215,90,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(nl.x, gy - 8, 170, 0, Math.PI * 2); ctx.fill(); }
+        if (u < 0.7) { const a = 1 - u / 0.7, w = 48 + u * 50, gp = ctx.createLinearGradient(nl.x - w, 0, nl.x + w, 0); gp.addColorStop(0, 'rgba(255,220,100,0)'); gp.addColorStop(0.5, `rgba(255,244,180,${0.6 * a})`); gp.addColorStop(1, 'rgba(255,220,100,0)'); ctx.fillStyle = gp; ctx.fillRect(nl.x - w, 0, w * 2, gy + 4); }
+        for (let j = 0; j < 3; j++) { // sóng xung kích lan trên mặt sàn
+          const uj = (u - j * 0.1) / 0.6; if (uj <= 0 || uj >= 1) continue;
+          const rx = uj * NL_R * 1.2, al = 1 - uj;
+          ctx.strokeStyle = `rgba(255,222,110,${al})`; ctx.lineWidth = 4 * (1 - uj * 0.6) + 0.6; ctx.beginPath(); ctx.ellipse(nl.x, gy + 1, rx, rx * 0.2 + 2, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = `rgba(255,255,235,${al * 0.9})`; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.ellipse(nl.x, gy + 1, rx * 0.97, rx * 0.19 + 1.5, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        const p = clamp(u / 0.25, 0, 1), fa = u > 1 ? clamp(1 - (u - 1) / 0.9, 0, 1) : 1; // vết nứt lan ra rồi tắt dần
+        if (fa > 0) for (const pl of nl.nut) {
+          const n = Math.max(1, Math.ceil((pl.length - 1) * p));
+          ctx.beginPath(); pl.slice(0, n + 1).forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+          ctx.strokeStyle = `rgba(60,30,5,${0.9 * fa})`; ctx.lineWidth = 2.6; ctx.stroke();
+          ctx.strokeStyle = `rgba(255,205,70,${0.35 * fa})`; ctx.lineWidth = 4.4; ctx.stroke();
+          ctx.strokeStyle = `rgba(255,236,150,${fa})`; ctx.lineWidth = 1; ctx.stroke();
+        }
+      }
+    };
 
     // ── bối cảnh võ đường: sàn gỗ, tán cây, trúc, đèn lồng, cờ hiệu — chỉ vẽ ở những chỗ trống trên thanh, cache vào canvas phụ ──
     let canhCache: HTMLCanvasElement | null = null, canhKey = '', khoang: { l: number; r: number }[] = [];
@@ -1179,15 +1383,18 @@ export class SamuraiDauKiem implements OnDestroy {
       }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       duelT -= dt; duelCd -= dt;
-      dieuKhienMo(dt); cdPhi -= dt; cdPhiCon -= dt;
+      dieuKhienMo(dt); cdPhi -= dt; cdPhiCon -= dt; cdNL -= dt; cdVA -= dt;
       if (mo.p >= 4) { cdChuyen -= dt; if (chuyenT > 0) chuyenT -= dt; else if (cdChuyen <= 0) { chuyenT = 5; cdChuyen = rd(35, 60); } }
       capNhat(A, B, dt); capNhat(B, A, dt); capNhatPhuTro(dt);
       // nếu hai bên đứng quá xa/kẹt lâu thì đổi vai để khỏi chạy mãi
+      ctx.save();
+      if (rung > 0) { rung = Math.max(0, rung - dt * 3.2); ctx.translate((Math.random() - 0.5) * rung * 5, (Math.random() - 0.5) * rung * 3.5); } // rung chấn động khi bàn tay giáng xuống
       veMay(dt);
       if (canhCache) ctx.drawImage(canhCache, 0, 0, canvas.width / (canvas.width / window.innerWidth), canvas.height / (canvas.width / window.innerWidth));
       capNhatLa(dt); veLa();
       for (const g of bong) { ctx.save(); ctx.globalAlpha = 0.24 * (1 - g.t / 0.3); veVo(g.v); ctx.restore(); }
       veVo(B); veVo(A); veHieuUng();
+      ctx.restore();
     };
     this.raf = requestAnimationFrame(khung);
   }
