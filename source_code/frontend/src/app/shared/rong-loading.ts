@@ -38,7 +38,7 @@ export class RongLoading implements OnDestroy {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth, h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      sc = dpr * Math.min(0.72, Math.min(w, h) / 720);
+      sc = dpr * Math.min(0.46, Math.min(w, h) / 1100);
       ctx.setTransform(sc, 0, 0, sc, canvas.width / 2 - C * sc, canvas.height / 2 - C * sc);
     };
     dungKhung();
