@@ -158,7 +158,7 @@ export class PtDoiSoat {
     const x = this.d();
     if (!x) return [];
     const ds = [
-      { nhan: 'Đã nhận', v: x.kpi.daNhan, mau: '#1f9d55' },
+      { nhan: 'Đã nhận', v: x.kpi.daNhan, mau: 'var(--p-1f9d55, #1f9d55)' },
       { nhan: 'Đủ ĐK, chưa nhận', v: x.kpi.conNhan, mau: '#e0a31c' },
       { nhan: 'Chờ KH thanh toán', v: x.choKH, mau: '#b8bfc2' },
     ];

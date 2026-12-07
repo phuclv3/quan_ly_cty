@@ -25,9 +25,9 @@ import { UuTien, Viec } from './uu-tien';
     .dk .k{display:grid;gap:4px;align-content:start;padding:16px 18px;border-radius:18px;background:var(--surf);box-shadow:0 1px 2px rgba(20,40,20,.06);min-width:0}
     .dk .k .l{font-size:15px;font-weight:600;color:var(--ink-2)}.dk .k .v{font-size:34px;font-weight:700;line-height:1.2}
     .dk .k .s{font-size:13.5px;color:var(--ink-3);line-height:1.45}
-    .dk .k.hero{background:linear-gradient(135deg,#0f8a3c,#4cb847);color:#fff}.dk .k.hero .l,.dk .k.hero .s{color:rgba(255,255,255,.9)}
-    .pill{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:7px;background:#fff;color:#c2352b;font-size:13px;font-weight:700;vertical-align:middle}.pill.up{color:#16642b}
-    .vs{display:flex;align-items:center;justify-content:space-between;gap:10px}.spark{width:46%;height:34px;flex:0 0 auto}.tr{color:#16a34a;font-size:11px;font-weight:700}
+    .dk .k.hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}.dk .k.hero .l,.dk .k.hero .s{color:rgba(255,255,255,.9)}
+    .pill{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:7px;background:#fff;color:#c2352b;font-size:13px;font-weight:700;vertical-align:middle}.pill.up{color:var(--g-ink)}
+    .vs{display:flex;align-items:center;justify-content:space-between;gap:10px}.spark{width:46%;height:34px;flex:0 0 auto}.tr{color:var(--k-up);font-size:11px;font-weight:700}
     .pri{background:var(--surf);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(20,40,20,.06)}
     .pri-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}.pri-h h2{font-size:19px}
     .pri table{width:100%;border-collapse:collapse}.pri thead th{background:var(--surf-2);font-size:13.5px;font-weight:600;color:var(--ink-2);text-align:left;padding:9px 10px}
@@ -35,17 +35,17 @@ import { UuTien, Viec } from './uu-tien';
     .pri tbody td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px}.pri tbody tr:last-child td{border-bottom:0}
     .pri td b.t{display:block;font-size:16px;line-height:1.35}.pri td .sub{font-size:13.5px}
     .lv{display:inline-block;min-width:34px;text-align:center;padding:1px 8px;border-radius:7px;font-size:13px;font-weight:700}
-    .lv.p0{background:#d9453b;color:#fff}.lv.p1{background:#fbf0d6;color:#8a5a00}
+    .lv.p0{background:#d9453b;color:#fff}.lv.p1{background:var(--p-fbf0d6, #fbf0d6);color:var(--p-8a5a00, #8a5a00)}
     .hs small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--brand)}
-    .hs a.mua{background:#dcebfa;color:#1d5a99}.hs a.no{background:#fbe4e1;color:#a3261d}.hs a.pd{background:#e3f4e3;color:#16642b}.hs small.mua{color:#1d5a99}.hs small.no{color:#c0572b}
-    .hs a{display:inline-block;padding:1px 9px;border-radius:7px;background:var(--brand-tint);color:#16642b;font-weight:700;font-size:14px;text-decoration:none}
+    .hs a.mua{background:var(--p-dcebfa, #dcebfa);color:var(--p-1d5a99, #1d5a99)}.hs a.no{background:var(--p-fbe4e1, #fbe4e1);color:#a3261d}.hs a.pd{background:var(--brand-tint);color:var(--g-ink)}.hs small.mua{color:var(--p-1d5a99, #1d5a99)}.hs small.no{color:#c0572b}
+    .hs a{display:inline-block;padding:1px 9px;border-radius:7px;background:var(--brand-tint);color:var(--g-ink);font-weight:700;font-size:14px;text-decoration:none}
     .who{display:flex;align-items:center;gap:8px}.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex:0 0 auto}
     .han.neg{font-weight:700}
-    .btn-xl{display:inline-flex;align-items:center;justify-content:center;gap:2px;height:32px;padding:0 12px 0 14px;border-radius:999px;border:1.5px solid #16642b;background:var(--surf);color:#16642b;font:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,box-shadow .15s}
+    .btn-xl{display:inline-flex;align-items:center;justify-content:center;gap:2px;height:32px;padding:0 12px 0 14px;border-radius:999px;border:1.5px solid var(--g-ink);background:var(--surf);color:var(--g-ink);font:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,box-shadow .15s}
     .btn-xl app-icon{transform:rotate(-90deg);margin-left:2px}
-    .btn-xl:focus-visible{box-shadow:0 0 0 3px rgba(22,100,43,.25);outline:0}
+    .btn-xl:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--g-ink) 25%,transparent);outline:0}
     .pri tbody td:last-child{text-align:right;width:1%;white-space:nowrap}
-    a.btn-xl{text-decoration:none}.btn-xl:hover{background:#16642b;color:#fff}
+    a.btn-xl{text-decoration:none}.btn-xl:hover{background:var(--g-ink);color:#fff}
     .dh2{margin:22px 0 10px;font-size:19px}
     .tl{display:grid;gap:0;margin:6px 0 12px;padding-left:4px;max-height:300px;overflow:auto}
     .tl .it{position:relative;padding:0 0 14px 20px;border-left:2px solid var(--line)}.tl .it:last-child{border-left-color:transparent;padding-bottom:0}
@@ -87,7 +87,7 @@ import { UuTien, Viec } from './uu-tien';
       <div class="k">
         <span class="l">Lợi nhuận gộp tạm tính</span>
         <div class="vs"><b class="v num" style="text-align:left">{{ short(tongQuan().loiNhuan) }}</b>
-          <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline [attr.points]="tongQuan().spark" fill="none" stroke="#16a34a" stroke-width="1.8" vector-effect="non-scaling-stroke" /></svg></div>
+          <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline [attr.points]="tongQuan().spark" fill="none" style="stroke:var(--k-up)" stroke-width="1.8" vector-effect="non-scaling-stroke" /></svg></div>
         <span class="s"><span class="tr">▲</span> biên {{ tongQuan().bien }}% doanh thu thuần</span>
       </div>
       @if (store.canView('nguonTien')) {

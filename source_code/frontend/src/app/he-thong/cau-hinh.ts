@@ -9,8 +9,9 @@ import { fold, pct, viMoment } from '../core/util';
 import { Confirm } from '../shared/confirm';
 import { xuatBanSao } from '../shared/export';
 import { Pager, paginate } from '../shared/pager';
+import { THEMES, Theme, datTheme, themeHienTai } from '../core/theme';
 
-type Tab = 'tham-so' | 'du-lieu' | 'van-hanh';
+type Tab = 'tham-so' | 'du-lieu' | 'van-hanh' | 'giao-dien';
 type Kieu = 'pct' | 'int' | 'text' | 'chon';
 
 const THAM_SO: { k: CauHinhKey; nhan: string; kieu: Kieu; hint: string }[] = [
@@ -74,6 +75,7 @@ const BANG: { k: TableKey; nhan: string }[] = [
       @if (coTab('tham-so')) { <button role="tab" [class.on]="tab() === 'tham-so'" (click)="setTab('tham-so')">Tham số</button> }
       @if (coTab('du-lieu')) { <button role="tab" [class.on]="tab() === 'du-lieu'" (click)="setTab('du-lieu')">Dữ liệu</button> }
       @if (coTab('van-hanh')) { <button role="tab" [class.on]="tab() === 'van-hanh'" (click)="setTab('van-hanh')">Vận hành hệ thống</button> }
+      <button role="tab" [class.on]="tab() === 'giao-dien'" (click)="setTab('giao-dien')">Giao diện</button>
     </div>
 
     @switch (tab()) {
@@ -140,6 +142,21 @@ const BANG: { k: TableKey; nhan: string }[] = [
         <app-pager [pager]="pgLog" />
       }
 
+      @case ('giao-dien') {
+        <div class="grid c2" style="max-width:760px" role="radiogroup" aria-label="Giao diện">
+          @for (t of themes; track t.k) {
+            <button type="button" role="radio" class="card" style="text-align:left;cursor:pointer;display:grid;gap:8px"
+              [attr.aria-checked]="theme() === t.k" [style.outline]="theme() === t.k ? '2px solid var(--brand)' : 'none'" (click)="chonTheme(t.k)">
+              <span class="row" style="gap:6px">
+                @for (m of mau[t.k]; track m) { <span style="width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2)" [style.background]="m"></span> }
+              </span>
+              <b>{{ t.nhan }}@if (theme() === t.k) { · đang dùng }</b>
+              <span class="sub">{{ t.mo }}</span>
+            </button>
+          }
+        </div>
+      }
+
       @case ('van-hanh') {
         <div class="note warn">
           Thao tác ảnh hưởng toàn hệ thống — chỉ tài khoản administrator thấy tab này. Nên xuất bản sao dữ liệu (tab Dữ liệu) trước khi tắt.
@@ -193,6 +210,17 @@ export class CauHinhPage {
   protected readonly viMoment = viMoment;
   protected readonly thamSo = THAM_SO;
   protected readonly cachChia = CACH_CHIA_PT;
+  protected readonly themes = THEMES;
+  protected readonly mau: Record<Theme, string[]> = {
+    light: ['#ffffff', '#f4f5f7', '#01b600'],
+    dark: ['#0d141d', '#141d29', '#01b600'],
+    pink: ['#fdf2f6', '#fce8ef', '#e91e78'],
+  };
+  protected readonly theme = signal<Theme>(themeHienTai());
+  protected chonTheme(t: Theme): void {
+    datTheme(t);
+    this.theme.set(t);
+  }
 
   private readonly qp = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
   private readonly tabs = computed<Tab[]>(() => {
@@ -200,6 +228,7 @@ export class CauHinhPage {
     if (this.store.canView('cauHinh')) out.push('tham-so');
     if (this.store.isGD()) out.push('du-lieu');
     if (this.store.laQuanTri()) out.push('van-hanh');
+    out.push('giao-dien');
     return out;
   });
   protected readonly tab = computed<Tab>(() => {

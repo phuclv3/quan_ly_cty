@@ -17,30 +17,30 @@ import { TT } from '../core/trang-thai';
   styles: `
     .tom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
     .tom b { font-size: 15px; }
-    .tom .ma { color: #0f7a3d; font-weight: 700; font-size: 13px; }
+    .tom .ma { color: var(--p-0f7a3d, #0f7a3d); font-weight: 700; font-size: 13px; }
     .tom .kv { font-size: 12.5px; color: var(--ink-3); }
     .tom .kv b { font-size: 12.5px; color: var(--ink-2); }
     .gd { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 560px) { .gd { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .gd button { display: grid; justify-items: center; gap: 4px; padding: 10px 6px; border: 1.5px solid #e3ebe5; background: #fff; border-radius: 12px; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; transition: background 0.12s, border-color 0.12s; }
-    .gd button i { width: 10px; height: 10px; border-radius: 50%; background: #c9ced6; }
-    .gd button.bg i { background: #5b8fd1; } .gd button.dp i { background: #e0911c; } .gd button.thang i { background: #19a05a; } .gd button.thua i { background: #d9453b; }
-    .gd button:hover:not(:disabled) { background: #f6faf7; }
+    .gd button { display: grid; justify-items: center; gap: 4px; padding: 10px 6px; border: 1.5px solid var(--p-e3ebe5, #e3ebe5); background: #fff; border-radius: 12px; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+    .gd button i { width: 10px; height: 10px; border-radius: 50%; background: var(--p-c9ced6, #c9ced6); }
+    .gd button.bg i { background: #5b8fd1; } .gd button.dp i { background: #e0911c; } .gd button.thang i { background: var(--p-19a05a, #19a05a); } .gd button.thua i { background: #d9453b; }
+    .gd button:hover:not(:disabled) { background: var(--p-f6faf7, #f6faf7); }
     .gd button:disabled { opacity: 0.45; cursor: not-allowed; }
     .gd button.on { color: #fff; border-color: transparent; background: #6b7280; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); }
     .gd button.on i { background: #fff; }
     .gd button.on.moi { background: #6b7280; }
     .gd button.on.bg { background: linear-gradient(135deg, #3f78bd, #6fa3e0); }
     .gd button.on.dp { background: linear-gradient(135deg, #d9820f, #f2b13d); }
-    .gd button.on.thang { background: linear-gradient(135deg, #4bb04f, #7ccf5b); }
+    .gd button.on.thang { background: linear-gradient(135deg, var(--k-b1), var(--k-b2)); }
     .gd button.on.thua { background: linear-gradient(135deg, #d9453b, #ee7b6f); }
     .doi { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
     .doi b { color: var(--ink); }
     .ld-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ld-row button { border: 1px solid transparent; background: #eef2ef; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-    .ld-row button:hover { background: #e1e9e3; }
+    .ld-row button { border: 1px solid transparent; background: var(--p-eef2ef, #eef2ef); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+    .ld-row button:hover { background: var(--p-e1e9e3, #e1e9e3); }
     .ld-row button.on { background: linear-gradient(135deg, #d9453b, #ee7b6f); color: #fff; }
-    .ct { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #d5e2d9; }
+    .ct { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--p-d5e2d9, #d5e2d9); }
     /* mỗi dòng chi tiết: nhãn bên trái, giá trị bên phải */
     .ro-ct { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center; }
     .ro-ct > label, .ro-ct > .lbl { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }

@@ -189,18 +189,18 @@ const cuoiThang = (nam: number, thang: number) => `${nam}-${pad(thang)}-${pad(ne
     .luu-y { margin: 0 0 12px; font-size: 12.5px; }
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-bottom: 12px; }
     .k { display: grid; gap: 4px; align-content: start; background: var(--surf); border-radius: 14px; padding: 12px 14px; min-width: 0; }
-    .k.hero { background: linear-gradient(135deg, #0f7a3d, #4bb04f); color: #fff; }
+    .k.hero { background: linear-gradient(135deg, var(--k-a1), var(--k-b1)); color: #fff; }
     .k .l { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
     .k.hero .l, .k.hero .s { color: #fff; }
     .k .v { font-size: 26px; line-height: 1.15; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .kv { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .k .s { font-size: 11.5px; color: var(--ink-3); }
-    .pill { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #0f5a2a; }
+    .pill { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--g-dark); }
     .pill.xau { color: #a3261d; }
-    .dl { font-style: normal; font-weight: 700; color: #1f7a45; margin-right: 6px; }
+    .dl { font-style: normal; font-weight: 700; color: var(--p-1f7a45, #1f7a45); margin-right: 6px; }
     .dl.xau { color: #a3261d; }
     .spark { width: 80px; height: 28px; flex: 0 0 auto; }
-    .spark polyline { fill: none; stroke: #1f9d55; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .spark polyline { fill: none; stroke: var(--p-1f9d55, #1f9d55); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
     .row-a { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-bottom: 14px; }
     .row-b { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 14px; }
     .row-c { display: grid; gap: 14px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
@@ -237,9 +237,9 @@ const cuoiThang = (nam: number, thang: number) => `${nam}-${pad(thang)}-${pad(ne
     .tbl .so { font-weight: 700; color: var(--brand); white-space: nowrap; }
     .tbl .kh { min-width: 120px; max-width: 200px; line-height: 1.4; }
     .st { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; background: var(--mute-bg); color: var(--mute-fg); }
-    .st.ok { background: #dff3e4; color: #17663f; }
-    .st.warn { background: #fbf0d6; color: #8a5a00; }
-    .st.bad { background: #fbe4e1; color: #a3261d; }
+    .st.ok { background: var(--p-dff3e4, #dff3e4); color: var(--p-17663f, #17663f); }
+    .st.warn { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
+    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
   `,
 })
 export class KhoBaoCao {

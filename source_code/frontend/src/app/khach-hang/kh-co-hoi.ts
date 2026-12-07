@@ -101,26 +101,26 @@ const GD_CLASS: Record<GiaiDoanCH, string> = { 'Mới': 'moi', 'Đã báo giá':
     :host { display: block; }
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin-bottom: 14px; }
     .k { display: grid; gap: 4px; align-content: start; background: var(--surf); border-radius: 16px; padding: 14px 16px; min-width: 0; position: relative; }
-    .k.hero { background: linear-gradient(135deg, #0f7a3d, #19a05a); color: #fff; }
+    .k.hero { background: linear-gradient(135deg, var(--k-a1), var(--k-a2)); color: #fff; }
     .k .l { font-size: 13px; font-weight: 600; color: var(--ink-2); }
     .k.hero .l, .k.hero .s { color: #fff; }
     .k .v { font-size: 30px; line-height: 1.15; }
     .k .s { font-size: 11.5px; color: var(--ink-3); line-height: 1.4; max-width: 62%; }
     .spark { position: absolute; right: 14px; top: 34px; width: 96px; height: 30px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .spark.ok { stroke: #19a05a; }
-    .spark.bad { stroke: #2f7d4e; }
+    .spark.ok { stroke: var(--p-19a05a, #19a05a); }
+    .spark.bad { stroke: var(--p-2f7d4e, #2f7d4e); }
     .dl { font-style: normal; font-weight: 700; }
-    .dl.up { color: #19a05a; }
+    .dl.up { color: var(--p-19a05a, #19a05a); }
     .dl.down { color: #d9453b; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; padding: 6px 8px; border-radius: 999px; background: var(--surf); }
     .chip-f { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 7px 14px; background: transparent; font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-    .chip-f.on { background: #0f5a2a; color: #fff; }
-    .chip-f.tai { background: #fbe9c8; color: #8a5a00; }
+    .chip-f.on { background: var(--g-dark); color: #fff; }
+    .chip-f.tai { background: var(--p-fbe9c8, #fbe9c8); color: var(--p-8a5a00, #8a5a00); }
     .chip-f.tai.on { background: #e0911c; color: #fff; }
     .grow { flex: 1 1 auto; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #c9ced6; display: inline-block; }
-    .dot.bg { background: #7aa7d9; } .dot.dp { background: #8bd3a0; } .dot.thang { background: #e8d49a; } .dot.thua { background: #e9b3ad; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--p-c9ced6, #c9ced6); display: inline-block; }
+    .dot.bg { background: #7aa7d9; } .dot.dp { background: var(--p-8bd3a0, #8bd3a0); } .dot.thang { background: #e8d49a; } .dot.thua { background: #e9b3ad; }
 
     .panel { background: var(--surf); border-radius: 18px; padding: 16px 18px 18px; }
     .tbl-wrap { border-radius: 0; border: 0; box-shadow: none; background: none; overflow: auto; }
@@ -133,7 +133,7 @@ const GD_CLASS: Record<GiaiDoanCH, string> = { 'Mới': 'moi', 'Đã báo giá':
     .tbl td.num { font-weight: 700; white-space: nowrap; }
     .tbl td.goi-y { color: var(--ink-2); font-style: italic; }
     .tbl td.qua-han { color: #c0392b; font-weight: 600; }
-    .tbl tbody tr.click:hover td { background: #f6faf7; }
+    .tbl tbody tr.click:hover td { background: var(--p-f6faf7, #f6faf7); }
     .sub.neg { color: #c0392b; }
 
     /* Bộ lọc dạng viên thuốc (như danh sách khách hàng) */
@@ -145,16 +145,16 @@ const GD_CLASS: Record<GiaiDoanCH, string> = { 'Mới': 'moi', 'Đã báo giá':
     /* !important: styles.css (.tbl a) tô màu --brand (xanh rất đậm, nhìn như chữ đen) — cần xanh sáng hơn để nhận ra là liên kết */
     .kh-txt { color: var(--ink); cursor: default; }
     .kh-ten { border: 0; background: none; padding: 0; font: inherit; text-align: left; }
-    .kh-ten, .kh-ten b { color: #138a4a !important; cursor: pointer; }
+    .kh-ten, .kh-ten b { color: var(--p-138a4a, #138a4a) !important; cursor: pointer; }
     .kh-ten b { text-decoration: underline; text-decoration-color: rgba(19, 138, 74, 0.4); text-underline-offset: 3px; }
-    .kh-ten:hover b { text-decoration-color: #138a4a; }
+    .kh-ten:hover b { text-decoration-color: var(--p-138a4a, #138a4a); }
     .gd { display: inline-block; padding: 1px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: var(--mute-bg); color: var(--mute-fg); }
-    .gd.bg { background: #dce9f8; color: #2c5d94; }
-    .gd.dp { background: #d9f3e0; color: #17663f; }
-    .gd.thang { background: #e2f3e9; color: #17663f; }
-    .gd.thua { background: #fbe4e1; color: #a3261d; }
+    .gd.bg { background: var(--p-dce9f8, #dce9f8); color: var(--p-2c5d94, #2c5d94); }
+    .gd.dp { background: var(--p-d9f3e0, #d9f3e0); color: var(--p-17663f, #17663f); }
+    .gd.thang { background: var(--p-e2f3e9, #e2f3e9); color: var(--p-17663f, #17663f); }
+    .gd.thua { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
     .pt { display: inline-flex; align-items: center; gap: 6px; }
-    .av { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #0f5a2a; color: #fff; font-size: 10px; font-weight: 700; flex: 0 0 auto; }
+    .av { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--g-dark); color: #fff; font-size: 10px; font-weight: 700; flex: 0 0 auto; }
   `,
 })
 export class KhCoHoi {

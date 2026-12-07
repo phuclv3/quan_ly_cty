@@ -198,7 +198,7 @@ const optsTT = (xs: readonly string[]) => xs.map((x) => ({ value: x, label: ttNh
     /* Cột thao tác: nút icon vuông bo góc */
     .ico-btn { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: var(--surf-2); color: var(--ink-2); cursor: pointer; text-decoration: none; }
     .ico-btn:hover { background: var(--surf-3); }
-    .ico-btn.chat { background: #e3f1e3; color: #0f5a2a; }
+    .ico-btn.chat { background: var(--brand-tint); color: var(--g-dark); }
     .tt-btn { border: 0; background: none; padding: 0; cursor: pointer; }
     .ico-btn.bad { color: var(--bad-fg); }
 
@@ -206,17 +206,17 @@ const optsTT = (xs: readonly string[]) => xs.map((x) => ({ value: x, label: ttNh
     .page-head { align-items: center; }
     .page-head h1 { font-size: 26px; }
     .actions { align-items: center; }
-    .btn.pill { border-radius: 999px; min-height: 36px; padding: 4px 16px; font-size: 13.5px; background: var(--surf); color: #16642b; border: 1.5px solid #16642b; }
+    .btn.pill { border-radius: 999px; min-height: 36px; padding: 4px 16px; font-size: 13.5px; background: var(--surf); color: var(--g-ink); border: 1.5px solid var(--g-ink); }
     .btn.pill:hover { background: var(--brand-tint); }
-    .btn.pill.hero { background: #0f5a2a; color: #fff; border-color: #0f5a2a; }
-    .btn.pill.hero:hover { background: #0b4620; }
-    .actions ::ng-deep app-import-dm > .btn { border-radius: 999px; min-height: 36px; padding: 4px 16px; font-size: 13.5px; background: var(--surf); color: #16642b; border: 1.5px solid #16642b; }
+    .btn.pill.hero { background: var(--g-dark); color: #fff; border-color: var(--g-dark); }
+    .btn.pill.hero:hover { background: var(--g-darker); }
+    .actions ::ng-deep app-import-dm > .btn { border-radius: 999px; min-height: 36px; padding: 4px 16px; font-size: 13.5px; background: var(--surf); color: var(--g-ink); border: 1.5px solid var(--g-ink); }
     .actions ::ng-deep app-import-dm > .btn app-icon { display: none; }
 
     /* Tab dạng viên thuốc */
     .seg { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: var(--surf); }
     .seg button { border: 0; background: none; padding: 7px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-    .seg button.on { background: #0f5a2a; color: #fff; }
+    .seg button.on { background: var(--g-dark); color: #fff; }
 
     /* Khối trắng bo tròn */
     .panel { background: var(--surf); border-radius: 18px; padding: 16px 18px 18px; margin-bottom: 14px; }
@@ -226,10 +226,10 @@ const optsTT = (xs: readonly string[]) => xs.map((x) => ({ value: x, label: ttNh
     /* Thẻ tổng quan: nền gradient từng màu, chữ trắng */
     .kpis { margin-bottom: 0; }
     .kpis .kpi { border: 0; border-radius: 14px; color: #fff; box-shadow: none; padding: 14px 16px; }
-    .kpis .kpi:nth-child(1) { background: linear-gradient(135deg, #0f7a3d, #19a05a); }
-    .kpis .kpi:nth-child(2) { background: linear-gradient(135deg, #4bb04f, #7ccf5b); }
-    .kpis .kpi:nth-child(3) { background: linear-gradient(135deg, #14806f, #26a58f); }
-    .kpis .kpi:nth-child(4) { background: linear-gradient(135deg, #e0911c, #f2b13d); }
+    .kpis .kpi:nth-child(1) { background: linear-gradient(135deg, var(--k-a1), var(--k-a2)); }
+    .kpis .kpi:nth-child(2) { background: linear-gradient(135deg, var(--k-b1), var(--k-b2)); }
+    .kpis .kpi:nth-child(3) { background: linear-gradient(135deg, var(--k-c1), var(--k-c2)); }
+    .kpis .kpi:nth-child(4) { background: linear-gradient(135deg, var(--k-d1), var(--k-d2)); }
     .kpis .kpi ::ng-deep .kpi-l, .kpis .kpi ::ng-deep .kpi-s, .kpis .kpi ::ng-deep .kpi-v { color: #fff; }
     .kpis .kpi ::ng-deep .kpi-l { text-transform: none; letter-spacing: 0; font-size: 13px; }
     .kpis .kpi ::ng-deep .kpi-v { font-size: 30px; }
@@ -241,7 +241,7 @@ const optsTT = (xs: readonly string[]) => xs.map((x) => ({ value: x, label: ttNh
     .tbl .c-ma b { font-weight: 700; }
     .tbl th.ctr, .tbl td.ctr { text-align: center; }
     /* Mã KH là liên kết xanh (như tab Cơ hội) — bấm mở ngăn chi tiết */
-    .ma-link, .ma-link b { color: #138a4a !important; text-decoration: none; cursor: pointer; }
+    .ma-link, .ma-link b { color: var(--p-138a4a, #138a4a) !important; text-decoration: none; cursor: pointer; }
     .ma-link:hover b { text-decoration: underline; }
     .tbl thead th { background: var(--panel); font-size: 12px; white-space: nowrap; border-radius: 0; }
     .tbl thead th:first-child { border-top-left-radius: 10px; } .tbl thead th:last-child { border-top-right-radius: 10px; }

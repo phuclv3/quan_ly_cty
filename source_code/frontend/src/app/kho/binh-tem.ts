@@ -45,7 +45,7 @@ interface Form {
   styles: `
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-bottom: 14px; }
     .k { display: flex; flex-direction: column; gap: 4px; background: var(--surf); border-radius: 14px; padding: 12px 14px; min-width: 0; min-height: 104px; }
-    .k.hero { background: linear-gradient(135deg, #0f7a3d, #4bb04f); color: #fff; }
+    .k.hero { background: linear-gradient(135deg, var(--k-a1), var(--k-b1)); color: #fff; }
     .k .l { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
     .k.hero .l, .k.hero .s { color: #fff; }
     .k .v { font-size: 26px; line-height: 1.2; font-weight: 700; white-space: nowrap; }
@@ -59,9 +59,9 @@ interface Form {
     .panel ::ng-deep .filters .fsel select, .panel ::ng-deep .filters .pick-btn { height: 40px; border-radius: 999px; background: var(--panel); border: 0; font-weight: 600; font-size: 13.5px; padding-inline: 16px; }
     .panel ::ng-deep .filters .f-clear { background: none; border: 0; color: var(--ink-3); font-size: 13px; }
 
-    .chon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 14px; margin-bottom: 12px; border-radius: 10px; background: #e2f3e9; font-size: 13px; }
-    .btn.pill { border-radius: 999px; min-height: 30px; padding: 2px 14px; font-size: 12.5px; font-weight: 700; background: #0f5a2a; color: #fff; border: 1.5px solid #0f5a2a; }
-    .btn.pill.out { background: var(--surf); color: #16642b; }
+    .chon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 14px; margin-bottom: 12px; border-radius: 10px; background: var(--p-e2f3e9, #e2f3e9); font-size: 13px; }
+    .btn.pill { border-radius: 999px; min-height: 30px; padding: 2px 14px; font-size: 12.5px; font-weight: 700; background: var(--g-dark); color: #fff; border: 1.5px solid var(--g-dark); }
+    .btn.pill.out { background: var(--surf); color: var(--g-ink); }
 
     .tbl-wrap { border-radius: 0; border: 0; box-shadow: none; overflow: auto; background: none; }
     .tbl { font-size: 12.5px; font-family: var(--font); }
@@ -72,8 +72,8 @@ interface Form {
     .seri { color: var(--brand); font-weight: 700; }
     .sub2 { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
     .st { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap; background: var(--mute-bg); color: var(--mute-fg); }
-    .st.ok { background: #dff3e4; color: #17663f; }
-    .st.bad { background: #fbe4e1; color: #a3261d; }
+    .st.ok { background: var(--p-dff3e4, #dff3e4); color: var(--p-17663f, #17663f); }
+    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
     .legend { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-3); }
     .luoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
     .luoi .wide { grid-column: 1 / -1; }

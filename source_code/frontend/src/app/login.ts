@@ -4,6 +4,7 @@ import { Icon } from './shared/icon';
 import { Auth } from './core/auth';
 import { CONG_TY } from './core/cong-ty';
 import { KiemTra } from './shared/kiem-tra';
+import { THEMES, Theme, datTheme, themeHienTai } from './core/theme';
 
 /** NT-01: đăng nhập email + mật khẩu (nút hiện/ẩn). Thông báo lỗi chung, không lộ email có tồn tại. */
 @Component({
@@ -26,9 +27,10 @@ import { KiemTra } from './shared/kiem-tra';
 
     /* Lớp phủ loading: khối lập phương 3D xoay + lõi phát sáng. */
     .lg-overlay {
+      --cb: 1 182 0; --cb2: 120 255 120; --cbg: 8 24 12; --cbg2: 4 10 6; --ctx: #e8fbe8;
       position: fixed; inset: 0; z-index: 1000;
       display: grid; place-content: center; justify-items: center; gap: 44px;
-      background: radial-gradient(circle at 50% 40%, rgb(8 24 12 / 0.78), rgb(4 10 6 / 0.92));
+      background: radial-gradient(circle at 50% 40%, rgb(var(--cbg) / 0.78), rgb(var(--cbg2) / 0.92));
       backdrop-filter: blur(8px);
       animation: lg-hien 0.25s ease-out both;
     }
@@ -37,7 +39,7 @@ import { KiemTra } from './shared/kiem-tra';
     .cube-scene::after { /* bóng đổ dưới sàn */
       content: ''; position: absolute; left: 50%; top: calc(var(--s) + 52px);
       width: var(--s); height: 14px; translate: -50% 0; border-radius: 50%;
-      background: radial-gradient(closest-side, rgb(1 182 0 / 0.55), transparent);
+      background: radial-gradient(closest-side, rgb(var(--cb) / 0.55), transparent);
       animation: lg-bong 2.4s ease-in-out infinite;
     }
     .cube, .cube-in { position: absolute; inset: 0; transform-style: preserve-3d; }
@@ -45,12 +47,12 @@ import { KiemTra } from './shared/kiem-tra';
     .cube-in { scale: 0.45; animation: lg-cube 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite reverse; }
     .cube i, .cube-in i {
       position: absolute; inset: 0; display: block;
-      border: 1.5px solid rgb(120 255 120 / 0.9);
-      background: linear-gradient(135deg, rgb(1 182 0 / 0.28), rgb(120 255 120 / 0.06));
-      box-shadow: 0 0 18px rgb(1 182 0 / 0.55), inset 0 0 16px rgb(1 182 0 / 0.4);
+      border: 1.5px solid rgb(var(--cb2) / 0.9);
+      background: linear-gradient(135deg, rgb(var(--cb) / 0.28), rgb(var(--cb2) / 0.06));
+      box-shadow: 0 0 18px rgb(var(--cb) / 0.55), inset 0 0 16px rgb(var(--cb) / 0.4);
       animation: lg-sang 2.4s ease-in-out infinite;
     }
-    .cube-in i { background: linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(120 255 120 / 0.6)); border-color: #fff; }
+    .cube-in i { background: linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(var(--cb2) / 0.6)); border-color: #fff; }
     .cube i:nth-child(1), .cube-in i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
     .cube i:nth-child(2), .cube-in i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
     .cube i:nth-child(3), .cube-in i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
@@ -62,9 +64,9 @@ import { KiemTra } from './shared/kiem-tra';
       50% { transform: rotateX(155deg) rotateY(180deg) translateY(-16px); }
       100% { transform: rotateX(335deg) rotateY(360deg) translateY(0); }
     }
-    @keyframes lg-sang { 50% { box-shadow: 0 0 30px rgb(1 182 0 / 0.9), inset 0 0 22px rgb(1 182 0 / 0.6); } }
+    @keyframes lg-sang { 50% { box-shadow: 0 0 30px rgb(var(--cb) / 0.9), inset 0 0 22px rgb(var(--cb) / 0.6); } }
     @keyframes lg-bong { 50% { transform: scaleX(0.6); opacity: 0.5; } }
-    .lg-text { color: #e8fbe8; font-weight: 600; letter-spacing: 0.04em; display: flex; align-items: baseline; gap: 2px; }
+    .lg-text { color: var(--ctx); font-weight: 600; letter-spacing: 0.04em; display: flex; align-items: baseline; gap: 2px; }
     .lg-text .d { animation: lg-cham 1.2s infinite both; }
     .lg-text .d:nth-of-type(2) { animation-delay: 0.2s; }
     .lg-text .d:nth-of-type(3) { animation-delay: 0.4s; }
@@ -95,6 +97,12 @@ import { KiemTra } from './shared/kiem-tra';
             <input id="lg-pw" [type]="show() ? 'text' : 'password'" autocomplete="current-password" required [value]="pw()" (input)="pw.set($any($event.target).value)" />
             <button type="button" class="icon-btn" [attr.aria-label]="show() ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'" (click)="show.set(!show())"><app-icon [name]="show() ? 'lock' : 'eye'" /></button>
           </div>
+        </div>
+        <div class="field">
+          <label for="lg-theme">Giao diện</label>
+          <select id="lg-theme" [value]="theme()" (change)="chonTheme($any($event.target).value)">
+            @for (t of themes; track t.k) { <option [value]="t.k" [selected]="t.k === theme()">{{ t.nhan }}</option> }
+          </select>
         </div>
         @if (err()) { <div class="note bad" role="alert">{{ err() }}</div> }
         <button class="btn btn-login" type="submit" [disabled]="busy()" [attr.aria-busy]="busy()">
@@ -128,6 +136,12 @@ export class Login {
   protected readonly email = signal('');
   protected readonly pw = signal('');
   protected readonly show = signal(false);
+  protected readonly themes = THEMES;
+  protected readonly theme = signal<Theme>(themeHienTai());
+  protected chonTheme(t: Theme): void {
+    datTheme(t);
+    this.theme.set(t);
+  }
   protected readonly err = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly congTy = CONG_TY;

@@ -45,10 +45,10 @@ const TABS: { k: Tab; t: string; perm?: Perm }[] = [
   styles: `
     .seg { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: var(--surf); }
     .seg button { border: 0; background: none; padding: 7px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-    .seg button.on { background: #0f5a2a; color: #fff; }
+    .seg button.on { background: var(--g-dark); color: #fff; }
     .pills { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; padding: 8px 12px; margin-bottom: 14px; border-radius: 999px; background: var(--surf); }
     .pills button { border: 0; background: none; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
-    .pills button.on { background: #0f5a2a; color: #fff; font-weight: 700; }
+    .pills button.on { background: var(--g-dark); color: #fff; font-weight: 700; }
   `,
   template: `
     <div class="page-head">

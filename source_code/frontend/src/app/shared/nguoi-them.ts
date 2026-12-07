@@ -25,16 +25,16 @@ import { Icon } from './icon';
     .tag-u button { border: 0; background: none; cursor: pointer; font-size: 15px; line-height: 1; color: var(--ink-3); padding: 0 0 0 2px; }
     .tag-u button:hover { color: #c0392b; }
     .box { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line-2); color: var(--ink-3); }
-    .box.open { border-color: #4bb04f; box-shadow: 0 0 0 3px rgba(75, 176, 79, 0.18); }
+    .box.open { border-color: var(--k-b1); box-shadow: 0 0 0 3px rgba(75, 176, 79, 0.18); }
     .box input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; background: transparent; box-shadow: none; padding: 0; font-size: 13px; color: var(--ink); }
     .box input:focus { outline: none; box-shadow: none; }
     .ds { list-style: none; margin: 0; padding: 4px; max-height: 188px; overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 2px; }
     .ds button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 0; background: none; border-radius: 10px; text-align: left; cursor: pointer; }
-    .ds button:hover { background: #eef8f0; }
+    .ds button:hover { background: var(--p-eef8f0, #eef8f0); }
     .nm { display: grid; min-width: 0; flex: 1 1 auto; }
     .nm b { font-size: 13px; }
     .nm small { font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .them { font-size: 12px; font-weight: 700; color: #138a4a; }
+    .them { font-size: 12px; font-weight: 700; color: var(--p-138a4a, #138a4a); }
     .rong { padding: 10px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
   `,
   template: `

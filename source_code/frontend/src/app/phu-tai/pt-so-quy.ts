@@ -186,21 +186,21 @@ const LOAI_CHIP: Record<string, string> = { 'Thu KH': 'ok', 'Trả NCC': 'info',
     @media (max-width: 1000px) { .row-2 { grid-template-columns: minmax(0, 1fr); } }
     .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; padding: 8px 12px; border-radius: 12px; background: var(--surf); font-size: 12.5px; }
     .flow .f { padding: 3px 12px; border-radius: 999px; font-weight: 600; }
-    .flow .f1 { background: #e2f3e9; color: #17663f; }
-    .flow .f2 { background: #ece6f9; color: #4a2f8c; }
-    .flow .f3 { background: #fbf0d6; color: #8a5a00; }
+    .flow .f1 { background: var(--p-e2f3e9, #e2f3e9); color: var(--p-17663f, #17663f); }
+    .flow .f2 { background: var(--p-ece6f9, #ece6f9); color: var(--p-4a2f8c, #4a2f8c); }
+    .flow .f3 { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
     .flow .u { margin-left: auto; }
     .db { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
     .db.tong { font-size: 14px; border-bottom: 0; }
-    .duong { color: #1f7a45; font-weight: 600; }
+    .duong { color: var(--p-1f7a45, #1f7a45); font-weight: 600; }
     .am { color: #a3261d; font-weight: 600; }
     .tim { color: #6b4ab5; font-weight: 600; }
     .btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
     .nw { white-space: nowrap; }
     .pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill-b { border: 0; padding: 6px 14px; border-radius: 999px; background: var(--surf-2); font-weight: 600; font-size: 13px; cursor: pointer; color: var(--ink-2); }
-    .pill-b.on { background: #0f5a2a; color: #fff; }
-    .chip.pt { background: #ece6f9; color: #4a2f8c; }
+    .pill-b.on { background: var(--g-dark); color: #fff; }
+    .chip.pt { background: var(--p-ece6f9, #ece6f9); color: var(--p-4a2f8c, #4a2f8c); }
     .chip.dash { background: transparent; border: 1px dashed var(--line-2); color: var(--ink-3); }
     .frm { margin-bottom: 14px; padding: 14px; border-radius: 12px; background: var(--surf-2); display: grid; gap: 10px; }
     .frm-g { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }

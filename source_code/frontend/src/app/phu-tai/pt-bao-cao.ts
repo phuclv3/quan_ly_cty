@@ -254,9 +254,9 @@ function tranDep(v: number): number {
   `,
   styles: [PT_STYLES, `
     .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .nav button { border: 0; padding: 6px 14px; border-radius: 999px; background: var(--surf); font-weight: 600; font-size: 13px; color: #0f5a2a; cursor: pointer; }
-    .muc { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; margin: 26px 0 12px; color: #0f5a2a; scroll-margin-top: 90px; }
-    .so-m { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #0f5a2a; color: #fff; font-size: 13px; }
+    .nav button { border: 0; padding: 6px 14px; border-radius: 999px; background: var(--surf); font-weight: 600; font-size: 13px; color: var(--g-dark); cursor: pointer; }
+    .muc { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; margin: 26px 0 12px; color: var(--g-dark); scroll-margin-top: 90px; }
+    .so-m { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--g-dark); color: #fff; font-size: 13px; }
     .row-3 { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
     .row-kpi { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); margin-bottom: 14px; align-items: stretch; }
     .row-kpi .card-b { margin: 0; }
@@ -283,9 +283,9 @@ function tranDep(v: number): number {
     .db { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-bottom: 6px; }
     .nw { white-space: nowrap; }
     .sub-t { font-size: 12px; color: var(--ink-3); }
-    .nhom { display: block; font-size: 11px; font-weight: 700; color: #0f5a2a; letter-spacing: 0.03em; }
+    .nhom { display: block; font-size: 11px; font-weight: 700; color: var(--g-dark); letter-spacing: 0.03em; }
     .td { display: block; }
-    .doi { color: #0f5a2a; font-weight: 600; max-width: 180px; }
+    .doi { color: var(--g-dark); font-weight: 600; max-width: 180px; }
   `],
 })
 export class PtBaoCao {
@@ -343,7 +343,7 @@ export class PtBaoCao {
 
   protected barTuoi(ts: Tuoi[], thu: boolean): { nhan: string; v: number; pct: number; mau: string }[] {
     const max = Math.max(1, ...ts.map((t) => t.v));
-    return ts.map((t, i) => ({ ...t, pct: (t.v / max) * 100, mau: i === 0 ? '#1f9d55' : thu ? '#e0a31c' : '#e0a31c' }));
+    return ts.map((t, i) => ({ ...t, pct: (t.v / max) * 100, mau: i === 0 ? 'var(--p-1f9d55, #1f9d55)' : thu ? '#e0a31c' : '#e0a31c' }));
   }
 
   // ── Donut cơ cấu giá bán ──

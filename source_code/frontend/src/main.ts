@@ -1,8 +1,10 @@
+import { khoiTaoTheme } from './app/core/theme';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
 import { App } from './app/app';
 import { khoiTaoTooltip } from './app/shared/tooltip';
 
+khoiTaoTheme();
 khoiTaoTooltip();
 
 bootstrapApplication(App, appConfig)

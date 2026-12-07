@@ -169,19 +169,19 @@ const GIAI_DOAN_VUONG = ['Cung ứng', 'Nhập kho', 'Thanh toán', 'Tất toán
   styles: `
     .bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
     .page-head { align-items: center; }
-    .btn.pill { border-radius: 999px; min-height: 36px; padding: 4px 16px; font-size: 13.5px; background: var(--surf); color: #16642b; border: 1.5px solid #16642b; }
+    .btn.pill { border-radius: 999px; min-height: 36px; padding: 4px 16px; font-size: 13.5px; background: var(--surf); color: var(--g-ink); border: 1.5px solid var(--g-ink); }
     .btn.pill:hover { background: var(--brand-tint); }
-    .btn.pill.hero { background: #0f5a2a; color: #fff; border-color: #0f5a2a; }
-    .actions ::ng-deep app-import-hd > .btn { border-radius: 999px; min-height: 36px; padding: 4px 16px; font-size: 13.5px; background: var(--surf); color: #16642b; border: 1.5px solid #16642b; }
+    .btn.pill.hero { background: var(--g-dark); color: #fff; border-color: var(--g-dark); }
+    .actions ::ng-deep app-import-hd > .btn { border-radius: 999px; min-height: 36px; padding: 4px 16px; font-size: 13.5px; background: var(--surf); color: var(--g-ink); border: 1.5px solid var(--g-ink); }
     .actions ::ng-deep app-import-hd > .btn app-icon { display: none; }
 
     .seg { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: var(--surf); }
     .seg button { border: 0; background: none; padding: 7px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-    .seg button.on { background: #0f5a2a; color: #fff; }
+    .seg button.on { background: var(--g-dark); color: #fff; }
 
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin-bottom: 14px; }
     .k { display: flex; flex-direction: column; gap: 4px; background: var(--surf); border-radius: 14px; padding: 12px 14px; min-width: 0; min-height: 112px; }
-    .k.hero { background: linear-gradient(135deg, #0f7a3d, #4bb04f); color: #fff; }
+    .k.hero { background: linear-gradient(135deg, var(--k-a1), var(--k-b1)); color: #fff; }
     .k .l { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3; }
     .k.hero .l, .k.hero .s { color: #fff; }
     .k .v { font-size: 26px; line-height: 1.2; font-weight: 700; white-space: nowrap; }
@@ -189,10 +189,10 @@ const GIAI_DOAN_VUONG = ['Cung ứng', 'Nhập kho', 'Thanh toán', 'Tất toán
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
     .chip-f { border: 0; border-radius: 999px; padding: 6px 14px; background: var(--surf); font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-    .chip-f.on { background: #0f5a2a; color: #fff; }
-    .chip-f.dk { background: #e2f3e9; color: #17663f; }
-    .chip-f.ps { background: #fbe4e1; color: #a3261d; }
-    .chip-f.dk.on { background: #17663f; color: #fff; }
+    .chip-f.on { background: var(--g-dark); color: #fff; }
+    .chip-f.dk { background: var(--p-e2f3e9, #e2f3e9); color: var(--p-17663f, #17663f); }
+    .chip-f.ps { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .chip-f.dk.on { background: var(--p-17663f, #17663f); color: #fff; }
     .chip-f.ps.on { background: #a3261d; color: #fff; }
     .grow { flex: 1 1 auto; }
 
@@ -212,11 +212,11 @@ const GIAI_DOAN_VUONG = ['Cung ứng', 'Nhập kho', 'Thanh toán', 'Tất toán
     .tbl ::ng-deep .sub { font-size: 11px; margin-top: 2px; }
     .kh { display: block; font-weight: 700; text-transform: uppercase; font-size: 11.5px; line-height: 1.35; margin-bottom: 3px; }
     .st { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap; background: var(--mute-bg); color: var(--mute-fg); }
-    .st.info { background: #dce9f8; color: #2c5d94; }
-    .st.ok { background: #dff3e4; color: #17663f; }
-    .st.warn { background: #fbf0d6; color: #8a5a00; }
-    .st.bad { background: #fbe4e1; color: #a3261d; }
-    .st.done { background: #2f3a36; color: #fff; }
+    .st.info { background: var(--p-dce9f8, #dce9f8); color: var(--p-2c5d94, #2c5d94); }
+    .st.ok { background: var(--p-dff3e4, #dff3e4); color: var(--p-17663f, #17663f); }
+    .st.warn { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
+    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .st.done { background: var(--p-2f3a36, #2f3a36); color: #fff; }
     .ps-tag { display: table; margin-top: 4px; }
     .pt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
     .av { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 9.5px; font-weight: 700; flex: 0 0 auto; }
