@@ -23,6 +23,56 @@ import { KiemTra } from './shared/kiem-tra';
     }
     @keyframes lg-xoay { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } }
+
+    /* Lớp phủ loading: khối lập phương 3D xoay + lõi phát sáng. */
+    .lg-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      display: grid; place-content: center; justify-items: center; gap: 44px;
+      background: radial-gradient(circle at 50% 40%, rgb(8 24 12 / 0.78), rgb(4 10 6 / 0.92));
+      backdrop-filter: blur(8px);
+      animation: lg-hien 0.25s ease-out both;
+    }
+    @keyframes lg-hien { from { opacity: 0; } }
+    .cube-scene { --s: 72px; width: var(--s); height: var(--s); perspective: 600px; position: relative; }
+    .cube-scene::after { /* bóng đổ dưới sàn */
+      content: ''; position: absolute; left: 50%; top: calc(var(--s) + 52px);
+      width: var(--s); height: 14px; translate: -50% 0; border-radius: 50%;
+      background: radial-gradient(closest-side, rgb(1 182 0 / 0.55), transparent);
+      animation: lg-bong 2.4s ease-in-out infinite;
+    }
+    .cube, .cube-in { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .cube { animation: lg-cube 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .cube-in { scale: 0.45; animation: lg-cube 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite reverse; }
+    .cube i, .cube-in i {
+      position: absolute; inset: 0; display: block;
+      border: 1.5px solid rgb(120 255 120 / 0.9);
+      background: linear-gradient(135deg, rgb(1 182 0 / 0.28), rgb(120 255 120 / 0.06));
+      box-shadow: 0 0 18px rgb(1 182 0 / 0.55), inset 0 0 16px rgb(1 182 0 / 0.4);
+      animation: lg-sang 2.4s ease-in-out infinite;
+    }
+    .cube-in i { background: linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(120 255 120 / 0.6)); border-color: #fff; }
+    .cube i:nth-child(1), .cube-in i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+    .cube i:nth-child(2), .cube-in i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+    .cube i:nth-child(3), .cube-in i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+    .cube i:nth-child(4), .cube-in i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+    .cube i:nth-child(5), .cube-in i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+    .cube i:nth-child(6), .cube-in i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+    @keyframes lg-cube {
+      0% { transform: rotateX(-25deg) rotateY(0deg) translateY(0); }
+      50% { transform: rotateX(155deg) rotateY(180deg) translateY(-16px); }
+      100% { transform: rotateX(335deg) rotateY(360deg) translateY(0); }
+    }
+    @keyframes lg-sang { 50% { box-shadow: 0 0 30px rgb(1 182 0 / 0.9), inset 0 0 22px rgb(1 182 0 / 0.6); } }
+    @keyframes lg-bong { 50% { transform: scaleX(0.6); opacity: 0.5; } }
+    .lg-text { color: #e8fbe8; font-weight: 600; letter-spacing: 0.04em; display: flex; align-items: baseline; gap: 2px; }
+    .lg-text .d { animation: lg-cham 1.2s infinite both; }
+    .lg-text .d:nth-of-type(2) { animation-delay: 0.2s; }
+    .lg-text .d:nth-of-type(3) { animation-delay: 0.4s; }
+    @keyframes lg-cham { 0%, 80%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .cube, .cube-in { animation-duration: 8s; }
+      .cube-scene::after, .cube i, .cube-in i { animation: none; }
+    }
   `,
   template: `
     <div class="login-wrap">
@@ -52,6 +102,15 @@ import { KiemTra } from './shared/kiem-tra';
           <span>{{ busy() ? 'Đang đăng nhập…' : 'Đăng nhập' }}</span>
         </button>
       </form>
+      @if (busy()) {
+        <div class="lg-overlay" role="status" aria-live="polite" aria-label="Đang đăng nhập">
+          <div class="cube-scene" aria-hidden="true">
+            <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cube-in"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="lg-text">Đang đăng nhập<span class="d">.</span><span class="d">.</span><span class="d">.</span></div>
+        </div>
+      }
       <footer class="login-ct">
         <b>{{ congTy.ten }}</b>
         <span>MST: {{ congTy.mst }}</span>
