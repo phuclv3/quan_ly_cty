@@ -185,20 +185,9 @@ export class RongLoading implements OnDestroy {
       ctx.restore();
     };
 
-    /** Lửa bốc từ thân rồng đen, băng giá lấp lánh từ thân rồng trắng. */
+    /** Băng giá lấp lánh từ thân rồng trắng. */
     const veHieuUng = (t: number) => {
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      for (let k = 0; k < 130; k++) {
-        const sS = 0.04 + ((k * 37) % 100) / 100 * 0.9, u = (t * 0.8 * cham + k * 0.137) % 1;
-        const b = diem(1, sS, t);
-        const x = b.x + Math.sin(t * 3 + k) * 10 * u + (k % 3 - 1) * 8, y = b.y - u * (34 + 46 * (1 - sS));
-        const r = (13 + 12 * (1 - sS)) * (1 - u * 0.75);
-        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, `rgba(255,${230 - u * 120},${120 - u * 100},${0.55 * (1 - u)})`);
-        g.addColorStop(0.5, `rgba(255,${120 - u * 70},20,${0.35 * (1 - u)})`);
-        g.addColorStop(1, 'rgba(200,30,0,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-      }
       for (let k = 0; k < 80; k++) {
         const sS = 0.03 + ((k * 29) % 100) / 100 * 0.92, u = (t * 0.5 * cham + k * 0.173) % 1;
         const b = diem(0, sS, t);
