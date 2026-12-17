@@ -138,6 +138,11 @@ public final class BieuMauHdb {
     for (var d : yc.getDong()) {
       LoaiHang lh = db.getLoaiHang().stream().filter(x -> x.getId().equals(d.getLoaiHang())).findFirst().orElse(null);
       StringBuilder ten = new StringBuilder(Texts.blank(d.getTenTrenHD()) ? (lh == null ? Texts.nz(d.getLoaiHang()) : Texts.nz(lh.getTen())) : d.getTenTrenHD());
+      if (lh != null && !Texts.blank(lh.getMoTa())) ten.append('\n').append(lh.getMoTa().trim());
+      if (lh != null && (!Texts.blank(lh.getVatLieu()) || !Texts.blank(lh.getTheTich()))) {
+        String vo = (Texts.blank(lh.getVatLieu()) ? "" : "Chai " + lh.getVatLieu().trim().toLowerCase() + " ") + Texts.nz(lh.getTheTich()).trim();
+        ten.append('\n').append(vo.trim());
+      }
       if (!Texts.blank(d.getGhiChu())) ten.append('\n').append(d.getGhiChu().trim());
       Map<String, String> r = new LinkedHashMap<>();
       r.put("stt", String.valueOf(++stt));
