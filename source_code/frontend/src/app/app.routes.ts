@@ -85,7 +85,7 @@ export const routes: Routes = [
       {
         path: 'duyet-xoa',
         title: T('Duyệt xoá'),
-        canActivate: [permGuard('duyetXoa', 'duyetXoaKT')],
+        canActivate: [permGuard('duyetXoa', 'duyetXoaKT', 'moLaiHdb')],
         loadComponent: () => import('./he-thong/duyet-xoa').then((m) => m.DuyetXoaPage),
       },
       {

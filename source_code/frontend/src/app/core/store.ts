@@ -660,6 +660,12 @@ export class Store {
   moLaiHdb(id: string): Result {
     return this.exec(() => this.moLaiHdb_(id), () => ['POST', `/hop-dong-ban/${e_(id)}/mo-lai`]);
   }
+  guiYcVeHieuLuc(id: string, lyDo: string): Result {
+    return this.exec(() => this.guiYcVeHieuLuc_(id, lyDo), () => ['POST', `/hop-dong-ban/${e_(id)}/yeu-cau-hieu-luc`, { lyDo }]);
+  }
+  xuLyYcVeHieuLuc(id: string, duyet: boolean): Result {
+    return this.exec(() => this.xuLyYcVeHieuLuc_(id, duyet), () => ['POST', `/hop-dong-ban/${e_(id)}/yeu-cau-hieu-luc/${duyet ? 'duyet' : 'tu-choi'}`]);
+  }
   ghiNhanGiaoHang(hdbId: string, o: { ngay: string; kho: string; dong: DongXuat[]; ghiChu?: string }): Result {
     return this.exec(() => this.ghiNhanGiaoHang_(hdbId, o), () => ['POST', `/hop-dong-ban/${e_(hdbId)}/giao-hang`, o]);
   }
@@ -1411,6 +1417,32 @@ export class Store {
     if (h.trangThai !== TT.DA_TAT_TOAN) return 'Chỉ mở lại HĐ đã tất toán';
     if (this.dangChoXoa('HopDongBan', id)) return 'HĐ đang chờ xoá';
     this.upsert('hopDongBan', { ...h, trangThai: TT.HOAN_THANH });
+    return null;
+  }
+
+  /** Sale gửi đề nghị đưa HĐ Hoàn thành về Hiệu lực; chỉ đổi trạng thái khi người có quyền HDB-03-ML duyệt. */
+  private guiYcVeHieuLuc_(id: string, lyDo: string): Result {
+    const h = this.hdbById(id);
+    if (!h) return 'Không tìm thấy HĐ';
+    const e = this.require('hdb', 'edit', h.sale);
+    if (e) return e;
+    if (this.hdbKhoa(h)) return 'HĐ đã khoá (Đã tất toán / đã huỷ / đang chờ xoá)';
+    if (h.trangThai !== TT.HOAN_THANH) return 'Chỉ đề nghị về Hiệu lực khi HĐ đang Hoàn thành';
+    if (h.ycHieuLucLuc) return 'HĐ đang có đề nghị về Hiệu lực chờ duyệt';
+    if (!lyDo.trim()) return 'Cần nhập lý do';
+    this.upsert('hopDongBan', { ...h, ycHieuLucNguoi: this.meId() ?? '', ycHieuLucLuc: nowIso(), ycHieuLucLyDo: lyDo.trim() });
+    return null;
+  }
+
+  /** Duyệt: HĐ về Hiệu lực. Từ chối: giữ Hoàn thành. Cả hai đều xoá đề nghị. */
+  private xuLyYcVeHieuLuc_(id: string, duyet: boolean): Result {
+    if (!this.canEdit('moLaiHdb')) return 'Cần quyền "Mở lại HĐ đã tất toán" (HDB-03-ML) để duyệt';
+    const h = this.hdbById(id);
+    if (!h) return 'Không tìm thấy HĐ';
+    if (!h.ycHieuLucLuc) return 'HĐ không có đề nghị về Hiệu lực nào chờ duyệt';
+    if (this.hdbKhoa(h)) return 'HĐ đã khoá (Đã tất toán / đã huỷ / đang chờ xoá)';
+    if (duyet && h.trangThai !== TT.HOAN_THANH) return 'HĐ không còn ở trạng thái Hoàn thành';
+    this.upsert('hopDongBan', { ...h, trangThai: duyet ? TT.HIEU_LUC : h.trangThai, ycHieuLucNguoi: undefined, ycHieuLucLuc: undefined, ycHieuLucLyDo: undefined });
     return null;
   }
 
@@ -2886,6 +2918,12 @@ export class Store {
   }
 
   /** Duyệt được ít nhất một loại yêu cầu xoá (mọi loại — NT-11, hoặc chứng từ kế toán — NT-11-KT). */
+  /** HĐ bán đang có đề nghị về Hiệu lực chờ duyệt: người duyệt (HDB-03-ML) thấy hết, người khác chỉ thấy của mình. */
+  readonly veHieuLucCho = computed(() => {
+    const me = this.meId();
+    const duyet = this.canEdit('moLaiHdb');
+    return this.db().hopDongBan.filter((h) => h.trangThai === TT.HOAN_THANH && !!h.ycHieuLucLuc && (duyet || h.ycHieuLucNguoi === me));
+  });
   readonly coQuyenDuyetXoa = computed(() => this.canApprove('duyetXoa') || this.canApprove('duyetXoaKT'));
 
   /** Dữ liệu bị xoá / thay đổi kèm khi duyệt yêu cầu — hiện cho người duyệt trước khi bấm. */

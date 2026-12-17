@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Store } from '../core/store';
 import { nhoLoc } from '../core/ui';
 import { viMoment } from '../core/util';
-import { DOI_TUONG_LABEL, DoiTuong, YeuCauXoa } from '../core/models';
+import { DOI_TUONG_LABEL, DoiTuong, HopDongBan, YeuCauXoa } from '../core/models';
 import { Confirm } from '../shared/confirm';
 import { FilterBar, Facet, LOC_RONG, Loc, khopQ, khopSel } from '../shared/filter-bar';
 import { Pager, paginate } from '../shared/pager';
@@ -41,6 +41,35 @@ interface LinkDT {
     </div>
     @if (!duyetDuoc()) {
       <p class="muted">Bạn chỉ thấy các yêu cầu do mình gửi.</p>
+    }
+
+    @if (store.veHieuLucCho().length) {
+      <section class="card">
+        <div class="section-title"><h2>Đề nghị đưa HĐ bán về Hiệu lực <small class="sub">HĐ đang Hoàn thành — chỉ đổi trạng thái khi được duyệt</small></h2></div>
+        <div class="tbl-wrap">
+          <table class="tbl compact">
+            <thead><tr><th>Ngày gửi</th><th>Người gửi</th><th>Hợp đồng</th><th>Lý do</th><th>Hành động</th></tr></thead>
+            <tbody>
+              @for (h of store.veHieuLucCho(); track h.id) {
+                <tr>
+                  <td>{{ viMoment(h.ycHieuLucLuc!) }}</td>
+                  <td>{{ store.userName(h.ycHieuLucNguoi) }}</td>
+                  <td><a class="linkish" [routerLink]="['/hop-dong-ban', h.id]"><b>{{ h.soHD }}</b></a> · {{ h.tenKH }}</td>
+                  <td>{{ h.ycHieuLucLyDo }}</td>
+                  <td>
+                    @if (store.canEdit('moLaiHdb')) {
+                      <div class="btn-row" style="justify-content:flex-start">
+                        <button type="button" class="btn sm" (click)="duyetHieuLuc(h, true)">Duyệt về Hiệu lực</button>
+                        <button type="button" class="btn sm quiet" (click)="duyetHieuLuc(h, false)">Từ chối</button>
+                      </div>
+                    } @else { <span class="muted">Đang chờ duyệt</span> }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
     }
 
     <div class="tabs" role="tablist">
@@ -354,6 +383,17 @@ export class DuyetXoaPage {
     const e = this.store.tuChoiXoa(y.id, lyDo);
     this.store.say(e ?? 'Đã từ chối yêu cầu xoá');
     if (!e) this.xem.set(null);
+  }
+
+  protected async duyetHieuLuc(h: HopDongBan, duyet: boolean): Promise<void> {
+    const ok = await this.confirm.ask({
+      title: duyet ? `Duyệt đưa HĐ ${h.soHD} về "Hiệu lực"?` : `Từ chối đề nghị về "Hiệu lực" của HĐ ${h.soHD}?`,
+      message: duyet ? `Lý do đề nghị: ${h.ycHieuLucLyDo ?? ''}` : 'HĐ giữ nguyên "Hoàn thành".',
+      ok: duyet ? 'Duyệt' : 'Từ chối',
+    });
+    if (!ok) return;
+    const e = this.store.xuLyYcVeHieuLuc(h.id, duyet);
+    this.store.say(e ?? (duyet ? 'Đã duyệt — HĐ về Hiệu lực' : 'Đã từ chối đề nghị'));
   }
 
   protected async rut(y: YeuCauXoa): Promise<void> {

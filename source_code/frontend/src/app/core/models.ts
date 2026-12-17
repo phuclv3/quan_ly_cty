@@ -656,6 +656,10 @@ export interface HopDongBan {
   lyDoPhat?: string;
   /** Lý do huỷ HĐ (trạng thái Huỷ). */
   lyDoHuy?: string;
+  /** Đề nghị đưa HĐ Hoàn thành về Hiệu lực, chờ phê duyệt (không có = không có đề nghị). */
+  ycHieuLucNguoi?: string;
+  ycHieuLucLuc?: string;
+  ycHieuLucLyDo?: string;
   ghiChuHoSoThieu?: string;
   /** Phân loại: HĐ bán thuộc Phú Tài. */
   thuocPhuTai?: boolean;

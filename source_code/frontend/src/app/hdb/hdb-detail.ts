@@ -100,12 +100,17 @@ const TABS = [
               @if (s.trangThai === TT.DA_TAT_TOAN) {
                 @if (store.canEdit('moLaiHdb') && !choXoa()) { <button type="button" class="btn sm quiet" title="Mở lại HĐ đã tất toán: HĐ quay về Hoàn thành và được sửa lại" (click)="moLai()">Mở lại</button> }
               } @else if (s.trangThai === TT.HUY) {
+              } @else if (s.trangThai === TT.HOAN_THANH && s.ycHieuLucLuc) {
+                <span class="tag warn">Đang chờ duyệt về Hiệu lực — duyệt tại mục Phê duyệt</span>
               } @else if (keTiep() && canFlow()) {
                 @if (keTiep() === TT.DANG_GIAO_HANG) {
                   <button type="button" class="btn sm" disabled title='Bước này không chuyển bằng tay — HĐ tự sang "Đang giao hàng" khi bạn ghi nhận lần giao hàng đầu tiên (nút "Ghi nhận giao hàng" ở Tab 1)'>Chuyển → {{ ttNhan(keTiep()) }}</button>
                 } @else {
                   <button type="button" class="btn sm" [disabled]="thieu().length > 0" [attr.title]="tipChuyen()" (click)="chuyen()">Chuyển → {{ ttNhan(keTiep()) }}</button>
                 }
+              }
+              @if (s.trangThai === TT.HOAN_THANH && !s.ycHieuLucLuc && canFlow()) {
+                <button type="button" class="btn sm quiet" title="Gửi đề nghị đưa HĐ từ Hoàn thành về Hiệu lực — chỉ đổi trạng thái khi được phê duyệt" (click)="guiVeHieuLuc()">Đề nghị về Hiệu lực</button>
               }
               @if (store.canEdit('hdb', s.sale)) { <button type="button" class="btn sm danger quiet" [disabled]="!huyDuoc()" [attr.title]="lyDoKhongHuy() ?? 'Huỷ HĐ: chỉ huỷ được khi chưa thu tiền, chưa xuất kho, không còn chi phí / đề nghị vật tư. HĐ huỷ bị khoá.'" (click)="huyHd()">Huỷ HĐ</button> }
             </div>
@@ -129,6 +134,9 @@ const TABS = [
             </div>
           } @else if (s.trangThai !== TT.DA_TAT_TOAN && s.trangThai !== TT.HUY && keTiep() && keTiep() !== TT.DANG_GIAO_HANG) {
             <p class="note ok">Đã đủ điều kiện — bấm "Chuyển → {{ ttNhan(keTiep()) }}" để sang bước tiếp theo.</p>
+          }
+          @if (s.trangThai === TT.HOAN_THANH && s.ycHieuLucLuc) {
+            <p class="note warn" role="status">Đề nghị về Hiệu lực chờ duyệt — gửi bởi {{ store.userName(s.ycHieuLucNguoi ?? '') }}: {{ s.ycHieuLucLyDo }}</p>
           }
           @if (keTiep() === TT.HOAN_THANH && c().hoSoThieu.length) {
             <p class="note warn">Lưu ý: thiếu hồ sơ {{ c().hoSoThieu.join(', ') }} — sẽ chặn bước "Đã tất toán".</p>
@@ -677,6 +685,21 @@ export class HdbDetail {
     if (ly === null) return;
     const e = this.store.huyHdb(s.id, ly);
     this.store.say(e ?? `Đã huỷ HĐ ${s.soHD || '(báo giá)'}`);
+  }
+
+  protected async guiVeHieuLuc(): Promise<void> {
+    const s = this.saved();
+    if (!s) return;
+    const ly = await this.confirm.prompt({
+      title: `Đề nghị đưa HĐ ${s.soHD} về "Hiệu lực"?`,
+      message: 'HĐ vẫn giữ "Hoàn thành" cho đến khi người có quyền phê duyệt (HDB-03-ML) đồng ý.',
+      label: 'Lý do',
+      minLength: 3,
+      ok: 'Gửi đề nghị',
+    });
+    if (ly === null) return;
+    const err = this.store.guiYcVeHieuLuc(s.id, ly);
+    this.store.say(err ?? 'Đã gửi đề nghị — chờ phê duyệt');
   }
 
   protected async moLai(): Promise<void> {

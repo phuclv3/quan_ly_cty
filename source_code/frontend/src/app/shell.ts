@@ -165,9 +165,10 @@ export class Shell {
 
   private readonly choXoa = computed(() => {
     const ys = this.store.xoaChoDuyet();
-    return this.store.coQuyenDuyetXoa()
+    const hl = this.store.veHieuLucCho().length;
+    return hl + (this.store.coQuyenDuyetXoa()
       ? ys.filter((y) => this.store.duyetXoaDuoc(y)).length
-      : ys.filter((y) => y.nguoiGui === this.store.meId()).length;
+      : ys.filter((y) => y.nguoiGui === this.store.meId()).length);
   });
 
   /** Thanh tab đáy (điện thoại): 4 mục ưu tiên đầu tiên người dùng được xem. */
@@ -259,7 +260,7 @@ export class Shell {
       { path: '/kho', label: 'Kho & Giao hàng', short: 'Kho', icon: 'box', perms: ['khoTon'], group: 'Nghiệp vụ' },
       { path: '/ke-toan', label: 'Tài chính – Kế toán', short: 'Kế toán', icon: 'wallet', perms: ['soQuy', 'congNo', 'cpHD', 'nguonTien'], count: this.choDuyetKT(), group: 'Nghiệp vụ' },
       { path: '/phu-tai', label: 'Phú Tài', icon: 'chart', perms: ['phuTai'], group: 'Nghiệp vụ' },
-      { path: '/duyet-xoa', label: 'Phê duyệt', icon: 'check', perms: ['duyetXoa', 'duyetXoaKT'], count: this.choXoa(), group: 'Quản trị hệ thống' },
+      { path: '/duyet-xoa', label: 'Phê duyệt', icon: 'check', perms: ['duyetXoa', 'duyetXoaKT', 'moLaiHdb'], count: this.choXoa(), group: 'Quản trị hệ thống' },
       { path: '/tai-khoan', label: 'Người dùng & Phân quyền', icon: 'users', perms: ['taiKhoan'], group: 'Quản trị hệ thống' },
       { path: '/cau-hinh', label: 'Cài đặt', icon: 'settings', perms: ['cauHinh'], group: 'Quản trị hệ thống' },
     ];
