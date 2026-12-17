@@ -97,6 +97,18 @@ public class HopDongBanEntity extends Audited {
   @Column(name = "thuoc_phu_tai", nullable = false)
   private boolean thuocPhuTai;
 
+  @Column(name = "cong_ty")
+  private String congTy;
+
+  @Column(name = "ve_viec")
+  private String veViec;
+
+  @Column(name = "thoi_gian_giao")
+  private String thoiGianGiao;
+
+  @Column(name = "dia_diem_giao")
+  private String diaDiemGiao;
+
   @Column(name = "pt_ty_le_oxy")
   private Double ptTyLeOxy;
 

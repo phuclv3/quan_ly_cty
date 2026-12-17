@@ -43,4 +43,10 @@ public class HopDongBan {
   private Double ptTyLeOxy;
   /** Thuế TNDN nhập tay: thuế suất phẳng 0..1 × chênh lệch. null = tính theo công thức. */
   private Double tyLeThueTay;
+  /** Công ty bán (in biểu mẫu): PT = Phú Tài, OXY = OXYMECIE, KOXY = KHÍ OXYMECIE; null = chưa chọn. */
+  private String congTy;
+  /** Thông tin in Hợp đồng / Đơn hàng. */
+  private String veViec;
+  private String thoiGianGiao;
+  private String diaDiemGiao;
 }

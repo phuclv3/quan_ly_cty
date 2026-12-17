@@ -216,7 +216,7 @@ public class DbMapper {
         d(e.getNgayHieuLuc()), e.getTrangThai(), Texts.nz(e.getSale()), Texts.nz(e.getGhiChu()), e.getTruocVAT(), e.getVat(),
         e.getThucTeTruocVAT(), new ThamSoThue(e.getTsNguong(), e.getTsMuc1(), e.getTsMuc2()), dot, orNull(dong), e.getCoTamUng(),
         e.getPhatHD(), e.getLyDoPhat(), e.getLyDoHuy(), e.getGhiChuHoSoThieu(), t(e.getTaoLuc()), trueOrNull(e.isLaImport()), trueOrNull(e.isThuocPhuTai()),
-        e.getPtTyLeOxy(), e.getTyLeThueTay());
+        e.getPtTyLeOxy(), e.getTyLeThueTay(), e.getCongTy(), e.getVeViec(), e.getThoiGianGiao(), e.getDiaDiemGiao());
   }
 
   ViecGiao viecGiao(ViecGiaoEntity e) {
@@ -283,7 +283,8 @@ public class DbMapper {
     List<ChecklistItem> cl = new ArrayList<>(e.getChecklist().stream().map(x -> new ChecklistItem(x.getTen(), x.isXong(), d(x.getNgay()))).toList());
     return new HopDongMua(e.getId(), e.getSoHD(), e.getMaNCC(), e.getTenNCC(), e.getDiaChi(), e.getMst(), d(e.getNgayKy()), e.getHdbId(),
         e.isThuocPhuTai(), e.getTrangThai(), Texts.nz(e.getGhiChu()), ct, e.isNhapTay(), e.getTongNhapTay(), e.getLyDoNhapTay(), dot,
-        e.getXuatHoaDon(), cl, e.getGhiChuHoSoThieu(), t(e.getTaoLuc()), trueOrNull(e.isLaImport()), e.getVat(), e.isCoTamUng(), d(e.getNgayHieuLuc()));
+        e.getXuatHoaDon(), cl, e.getGhiChuHoSoThieu(), t(e.getTaoLuc()), trueOrNull(e.isLaImport()), e.getVat(), e.isCoTamUng(), d(e.getNgayHieuLuc()),
+        e.getCongTy(), e.getVeViec(), e.getThoiGianGiao(), e.getDiaDiemGiao());
   }
 
   PhieuKho phieuKho(PhieuKhoEntity e) {
@@ -678,6 +679,14 @@ public class DbMapper {
     e.setLyDoPhat(x.getLyDoPhat());
     e.setLyDoHuy(x.getLyDoHuy());
     e.setGhiChuHoSoThieu(x.getGhiChuHoSoThieu());
+    // congTy (nếu có) quyết định cờ Phú Tài; HĐ cũ chỉ có cờ thì tự suy ra congTy = PT.
+    String ct = Texts.emptyToNull(x.getCongTy());
+    if (ct != null) x.setThuocPhuTai("PT".equals(ct));
+    else if (Boolean.TRUE.equals(x.getThuocPhuTai())) ct = "PT";
+    e.setCongTy(ct);
+    e.setVeViec(Texts.emptyToNull(x.getVeViec()));
+    e.setThoiGianGiao(Texts.emptyToNull(x.getThoiGianGiao()));
+    e.setDiaDiemGiao(Texts.emptyToNull(x.getDiaDiemGiao()));
     e.setThuocPhuTai(Boolean.TRUE.equals(x.getThuocPhuTai()));
     e.setPtTyLeOxy(x.getThuocPhuTai() != null && x.getThuocPhuTai() ? x.getPtTyLeOxy() : null);
     e.setTaoLuc(in(x.getTaoLuc()));
@@ -812,6 +821,10 @@ public class DbMapper {
     e.setVat(x.getVat());
     e.setCoTamUng(x.isCoTamUng());
     e.setNgayHieuLuc(ld(x.getNgayHieuLuc()));
+    e.setCongTy(Texts.emptyToNull(x.getCongTy()));
+    e.setVeViec(Texts.emptyToNull(x.getVeViec()));
+    e.setThoiGianGiao(Texts.emptyToNull(x.getThoiGianGiao()));
+    e.setDiaDiemGiao(Texts.emptyToNull(x.getDiaDiemGiao()));
     e.setLyDoNhapTay(x.getLyDoNhapTay());
     e.setXuatHoaDon(x.getXuatHoaDon());
     e.setGhiChuHoSoThieu(x.getGhiChuHoSoThieu());

@@ -71,6 +71,18 @@ public class HopDongMuaEntity extends Audited {
   @Column(name = "co_tam_ung", nullable = false)
   private boolean coTamUng;
 
+  @Column(name = "cong_ty")
+  private String congTy;
+
+  @Column(name = "ve_viec")
+  private String veViec;
+
+  @Column(name = "thoi_gian_giao")
+  private String thoiGianGiao;
+
+  @Column(name = "dia_diem_giao")
+  private String diaDiemGiao;
+
   @Column(name = "ngay_hieu_luc")
   private LocalDate ngayHieuLuc;
 

@@ -167,6 +167,10 @@ public final class Visibility {
     x.setCoTamUng(h.getCoTamUng());
     x.setLyDoHuy(h.getLyDoHuy());
     x.setThuocPhuTai(h.getThuocPhuTai());
+    x.setCongTy(h.getCongTy());
+    x.setVeViec(h.getVeViec());
+    x.setThoiGianGiao(h.getThoiGianGiao());
+    x.setDiaDiemGiao(h.getDiaDiemGiao());
     x.setTaoLuc(h.getTaoLuc());
     x.setLaImport(h.getLaImport());
     if (h.getDongHang() != null)

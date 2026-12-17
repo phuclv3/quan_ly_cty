@@ -146,6 +146,66 @@ public class HopDongController {
         .body(b);
   }
 
+  /** Lấy HĐ bán + db gốc cho các endpoint in; cần quyền xem giá trị HĐ (HDB-07). */
+  private HopDongBan hdbDeIn(String id) {
+    var ctx = new vn.oxymecie.appoxy.domain.logic.Ctx(cmd.raw(), Cmd.user().id(), java.time.Clock.systemUTC(), null, null);
+    if (!ctx.canView(vn.oxymecie.appoxy.domain.perm.Perm.hdbTab3)) throw ApiException.forbidden("Không có quyền xem giá trị HĐ bán nên không in được biểu mẫu");
+    return cmd.snapshot().getHopDongBan().stream().filter(x -> x.getId().equals(id)).findFirst()
+        .orElseThrow(() -> ApiException.notFound("Không tìm thấy HĐ"));
+  }
+
+  /** Bản nháp đang nhập (chưa lưu): bổ sung phần thiếu để dùng như HĐ đã lưu. */
+  private HopDongBan hdbNhapDeIn(HopDongBan h) {
+    var ctx = new vn.oxymecie.appoxy.domain.logic.Ctx(cmd.raw(), Cmd.user().id(), java.time.Clock.systemUTC(), null, null);
+    if (!ctx.canView(vn.oxymecie.appoxy.domain.perm.Perm.hdbTab3)) throw ApiException.forbidden("Không có quyền xem giá trị HĐ bán nên không in được biểu mẫu");
+    if (h.getDotTT() == null) h.setDotTT(new java.util.ArrayList<>());
+    if (h.getThamSoThue() == null) h.setThamSoThue(new vn.oxymecie.appoxy.domain.model.ThamSoThue());
+    return h;
+  }
+
+  @Operation(summary = "In Hợp đồng / Đơn hàng bán từ dữ liệu HĐ đang nhập — không cần lưu trước")
+  @PostMapping("/hop-dong-ban/in/hop-dong")
+  public ResponseEntity<byte[]> inHopDongBanNhap(@RequestBody HopDongBan h, @RequestParam(defaultValue = "auto") String loai) throws Exception {
+    var t = vn.oxymecie.appoxy.domain.logic.BieuMauHdb.hopDongHoacDonHang(hdbNhapDeIn(h), cmd.raw(), LocalDate.now(Dates.VN), loai);
+    return tepDocx(t.data(), t.ten());
+  }
+
+  @Operation(summary = "In Đề nghị thanh toán một đợt từ dữ liệu HĐ đang nhập — không cần lưu trước")
+  @PostMapping("/hop-dong-ban/in/de-nghi-thanh-toan")
+  public ResponseEntity<byte[]> inDeNghiThanhToanNhap(@RequestBody HopDongBan h, @RequestParam int dot) throws Exception {
+    var t = vn.oxymecie.appoxy.domain.logic.BieuMauHdb.deNghiThanhToan(hdbNhapDeIn(h), cmd.raw(), LocalDate.now(Dates.VN), dot);
+    return tepDocx(t.data(), t.ten());
+  }
+
+  @Operation(summary = "In Hợp đồng / Đơn hàng bán (.docx) theo công ty đã chọn",
+      description = "loai=auto (mặc định): tổng sau VAT ≥ 20 triệu in Hợp đồng, dưới đó in Đơn hàng; ép bằng loai=hop-dong | don-hang.")
+  @GetMapping("/hop-dong-ban/{id}/in/hop-dong")
+  public ResponseEntity<byte[]> inHopDongBan(@PathVariable String id, @RequestParam(defaultValue = "auto") String loai) throws Exception {
+    var t = vn.oxymecie.appoxy.domain.logic.BieuMauHdb.hopDongHoacDonHang(hdbDeIn(id), cmd.raw(), LocalDate.now(Dates.VN), loai);
+    return tepDocx(t.data(), t.ten());
+  }
+
+  @Operation(summary = "In Đề nghị thanh toán một đợt của HĐ bán (.docx)")
+  @GetMapping("/hop-dong-ban/{id}/in/de-nghi-thanh-toan")
+  public ResponseEntity<byte[]> inDeNghiThanhToan(@PathVariable String id, @RequestParam int dot) throws Exception {
+    var t = vn.oxymecie.appoxy.domain.logic.BieuMauHdb.deNghiThanhToan(hdbDeIn(id), cmd.raw(), LocalDate.now(Dates.VN), dot);
+    return tepDocx(t.data(), t.ten());
+  }
+
+  @Operation(summary = "In Biên bản giao hàng theo một yêu cầu xuất kho đã được kho chấp nhận (.docx)")
+  @GetMapping("/hop-dong-ban/{id}/in/bien-ban-giao-hang")
+  public ResponseEntity<byte[]> inBienBanGiaoHang(@PathVariable String id, @RequestParam String yc) throws Exception {
+    var t = vn.oxymecie.appoxy.domain.logic.BieuMauHdb.bienBanGiaoHang(hdbDeIn(id), cmd.raw(), LocalDate.now(Dates.VN), yc);
+    return tepDocx(t.data(), t.ten());
+  }
+
+  private ResponseEntity<byte[]> tepDocx(byte[] b, String ten) {
+    return ResponseEntity.ok()
+        .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
+        .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(ten, StandardCharsets.UTF_8).build().toString())
+        .body(b);
+  }
+
   @Operation(summary = "Tạo HĐ bán / báo giá", description = "Trạng thái khởi đầu Báo giá; tham số thuế lấy theo cấu hình hiện hành.")
   @PostMapping("/hop-dong-ban")
   public CommandResponse<HopDongBan> taoHdb(@RequestBody HopDongBan h) {
@@ -277,6 +337,29 @@ public class HopDongController {
     HopDongMua m = cmd.snapshot().getHopDongMua().stream().filter(x -> x.getId().equals(id)).findFirst()
         .orElseThrow(() -> ApiException.notFound("Không tìm thấy HĐ"));
     return new HdmChiTiet(m, Calc.hdmCalc(m, cmd.raw()));
+  }
+
+  @Operation(summary = "In Hợp đồng / Đơn đặt hàng mua (.docx): Bên A = công ty đã chọn, Bên B = nhà cung cấp",
+      description = "loai=auto: tổng sau VAT ≥ 20 triệu in Hợp đồng, dưới đó in Đơn đặt hàng; ép bằng loai=hop-dong | don-hang. Cần quyền HDM-08 (xem giá trị).")
+  @GetMapping("/hop-dong-mua/{id}/in/hop-dong")
+  public ResponseEntity<byte[]> inHopDongMua(@PathVariable String id, @RequestParam(defaultValue = "auto") String loai) throws Exception {
+    var ctx = new vn.oxymecie.appoxy.domain.logic.Ctx(cmd.raw(), Cmd.user().id(), java.time.Clock.systemUTC(), null, null);
+    if (!ctx.canView(vn.oxymecie.appoxy.domain.perm.Perm.hdmTab4)) throw ApiException.forbidden("Không có quyền xem giá trị HĐ mua nên không in được biểu mẫu");
+    HopDongMua m = cmd.snapshot().getHopDongMua().stream().filter(x -> x.getId().equals(id)).findFirst()
+        .orElseThrow(() -> ApiException.notFound("Không tìm thấy HĐ"));
+    var t = vn.oxymecie.appoxy.domain.logic.BieuMauHdm.hopDongHoacDonHang(m, cmd.raw(), LocalDate.now(Dates.VN), loai);
+    return tepDocx(t.data(), t.ten());
+  }
+
+  @Operation(summary = "In Hợp đồng / Đơn đặt hàng mua từ dữ liệu HĐ đang nhập — không cần lưu trước")
+  @PostMapping("/hop-dong-mua/in/hop-dong")
+  public ResponseEntity<byte[]> inHopDongMuaNhap(@RequestBody HopDongMua m, @RequestParam(defaultValue = "auto") String loai) throws Exception {
+    var ctx = new vn.oxymecie.appoxy.domain.logic.Ctx(cmd.raw(), Cmd.user().id(), java.time.Clock.systemUTC(), null, null);
+    if (!ctx.canView(vn.oxymecie.appoxy.domain.perm.Perm.hdmTab4)) throw ApiException.forbidden("Không có quyền xem giá trị HĐ mua nên không in được biểu mẫu");
+    if (m.getDotTT() == null) m.setDotTT(new java.util.ArrayList<>());
+    if (m.getChiTiet() == null) m.setChiTiet(new java.util.ArrayList<>());
+    var t = vn.oxymecie.appoxy.domain.logic.BieuMauHdm.hopDongHoacDonHang(m, cmd.raw(), LocalDate.now(Dates.VN), loai);
+    return tepDocx(t.data(), t.ten());
   }
 
   @PostMapping("/hop-dong-mua")

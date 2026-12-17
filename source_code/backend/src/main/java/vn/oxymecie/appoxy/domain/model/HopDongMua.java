@@ -39,4 +39,10 @@ public class HopDongMua {
   /** Có tạm ứng: Ngày hiệu lực = ngày thanh toán Đợt 1; không tạm ứng: = Ngày ký. */
   private boolean coTamUng;
   private String ngayHieuLuc;
+  /** Công ty mua (in biểu mẫu): PT = Phú Tài, OXY = OXYMECIE, KOXY = KHÍ OXYMECIE; null = chưa chọn. */
+  private String congTy;
+  /** Thông tin in Hợp đồng / Đơn hàng. */
+  private String veViec;
+  private String thoiGianGiao;
+  private String diaDiemGiao;
 }
