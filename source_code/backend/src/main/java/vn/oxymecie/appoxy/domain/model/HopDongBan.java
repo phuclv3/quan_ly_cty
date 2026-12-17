@@ -49,4 +49,8 @@ public class HopDongBan {
   private String veViec;
   private String thoiGianGiao;
   private String diaDiemGiao;
+  /** Đề nghị đưa HĐ từ Hoàn thành về Hiệu lực, chờ phê duyệt (cả 3 null = không có đề nghị). */
+  private String ycHieuLucNguoi;
+  private String ycHieuLucLuc;
+  private String ycHieuLucLyDo;
 }

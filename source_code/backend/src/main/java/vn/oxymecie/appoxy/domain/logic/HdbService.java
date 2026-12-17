@@ -70,6 +70,10 @@ public class HdbService {
     // Trạng thái, lý do huỷ, tham số thuế và cờ import không đổi qua lưu thông tin.
     h.setTrangThai(cu == null ? TrangThai.BAO_GIA : cu.getTrangThai());
     h.setLyDoHuy(cu == null ? null : cu.getLyDoHuy());
+    // Đề nghị về Hiệu lực chỉ đổi qua lệnh gửi / duyệt / từ chối.
+    h.setYcHieuLucNguoi(cu == null ? null : cu.getYcHieuLucNguoi());
+    h.setYcHieuLucLuc(cu == null ? null : cu.getYcHieuLucLuc());
+    h.setYcHieuLucLyDo(cu == null ? null : cu.getYcHieuLucLyDo());
     if (cu == null) {
       h.setThamSoThue(new ThamSoThue(c.cauHinh().getTndnNguong(), c.cauHinh().getTndnMuc1(), c.cauHinh().getTndnMuc2()));
       h.setTaoLuc(c.now());
@@ -218,6 +222,36 @@ public class HdbService {
     if (!TrangThai.DA_TAT_TOAN.equals(h.getTrangThai())) throw ApiException.conflict("Chỉ mở lại HĐ đã tất toán");
     if (c.dangChoXoa("HopDongBan", id)) throw ApiException.conflict("HĐ đang chờ xoá");
     h.setTrangThai(TrangThai.HOAN_THANH);
+  }
+
+  /** Sale gửi đề nghị đưa HĐ Hoàn thành về Hiệu lực; chỉ đổi trạng thái khi người có quyền HDB-03-ML duyệt. */
+  public void guiYeuCauVeHieuLuc(Ctx c, String id, String lyDo) {
+    HopDongBan h = c.hdb(id);
+    if (h == null) throw ApiException.notFound("Không tìm thấy HĐ");
+    c.require(Perm.hdb, Level.edit, sale(h));
+    if (hdbKhoa(c, h)) throw ApiException.conflict("HĐ đã khoá (Đã tất toán / đã huỷ / đang chờ xoá)");
+    if (!TrangThai.HOAN_THANH.equals(h.getTrangThai())) throw ApiException.conflict("Chỉ đề nghị về Hiệu lực khi HĐ đang Hoàn thành");
+    if (h.getYcHieuLucLuc() != null) throw ApiException.conflict("HĐ đang có đề nghị về Hiệu lực chờ duyệt");
+    if (Texts.blank(lyDo)) throw ApiException.invalid("Cần nhập lý do");
+    h.setYcHieuLucNguoi(c.me());
+    h.setYcHieuLucLuc(c.now());
+    h.setYcHieuLucLyDo(lyDo.trim());
+  }
+
+  /** Duyệt (duyet = true): HĐ về Hiệu lực. Từ chối: giữ Hoàn thành. Cả hai đều xoá đề nghị. */
+  public void xuLyYeuCauVeHieuLuc(Ctx c, String id, boolean duyet) {
+    if (!c.canEdit(Perm.moLaiHdb)) throw ApiException.forbidden("Cần quyền \"Mở lại HĐ đã tất toán\" (HDB-03-ML) để duyệt");
+    HopDongBan h = c.hdb(id);
+    if (h == null) throw ApiException.notFound("Không tìm thấy HĐ");
+    if (h.getYcHieuLucLuc() == null) throw ApiException.conflict("HĐ không có đề nghị về Hiệu lực nào chờ duyệt");
+    if (hdbKhoa(c, h)) throw ApiException.conflict("HĐ đã khoá (Đã tất toán / đã huỷ / đang chờ xoá)");
+    if (duyet) {
+      if (!TrangThai.HOAN_THANH.equals(h.getTrangThai())) throw ApiException.conflict("HĐ không còn ở trạng thái Hoàn thành");
+      h.setTrangThai(TrangThai.HIEU_LUC);
+    }
+    h.setYcHieuLucNguoi(null);
+    h.setYcHieuLucLuc(null);
+    h.setYcHieuLucLyDo(null);
   }
 
   private static String so(double v) {

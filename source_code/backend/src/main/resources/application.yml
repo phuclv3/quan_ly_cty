@@ -3,7 +3,7 @@
 # (xem .env.example); KHÔNG ghi mật khẩu thật vào tệp này.
 # ════════════════════════════════════════════════════════════════════
 server:
-  port: ${SERVER_PORT:1998}
+  port: ${SERVER_PORT:1997}
   error:
     include-stacktrace: never
     include-message: never

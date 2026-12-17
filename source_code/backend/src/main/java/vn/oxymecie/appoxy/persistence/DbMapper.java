@@ -216,7 +216,8 @@ public class DbMapper {
         d(e.getNgayHieuLuc()), e.getTrangThai(), Texts.nz(e.getSale()), Texts.nz(e.getGhiChu()), e.getTruocVAT(), e.getVat(),
         e.getThucTeTruocVAT(), new ThamSoThue(e.getTsNguong(), e.getTsMuc1(), e.getTsMuc2()), dot, orNull(dong), e.getCoTamUng(),
         e.getPhatHD(), e.getLyDoPhat(), e.getLyDoHuy(), e.getGhiChuHoSoThieu(), t(e.getTaoLuc()), trueOrNull(e.isLaImport()), trueOrNull(e.isThuocPhuTai()),
-        e.getPtTyLeOxy(), e.getTyLeThueTay(), e.getCongTy(), e.getVeViec(), e.getThoiGianGiao(), e.getDiaDiemGiao());
+        e.getPtTyLeOxy(), e.getTyLeThueTay(), e.getCongTy(), e.getVeViec(), e.getThoiGianGiao(), e.getDiaDiemGiao(),
+        e.getYcHieuLucNguoi(), t(e.getYcHieuLucLuc()), e.getYcHieuLucLyDo());
   }
 
   ViecGiao viecGiao(ViecGiaoEntity e) {
@@ -687,6 +688,9 @@ public class DbMapper {
     e.setVeViec(Texts.emptyToNull(x.getVeViec()));
     e.setThoiGianGiao(Texts.emptyToNull(x.getThoiGianGiao()));
     e.setDiaDiemGiao(Texts.emptyToNull(x.getDiaDiemGiao()));
+    e.setYcHieuLucNguoi(Texts.emptyToNull(x.getYcHieuLucNguoi()));
+    e.setYcHieuLucLuc(in(x.getYcHieuLucLuc()));
+    e.setYcHieuLucLyDo(Texts.emptyToNull(x.getYcHieuLucLyDo()));
     e.setThuocPhuTai(Boolean.TRUE.equals(x.getThuocPhuTai()));
     e.setPtTyLeOxy(x.getThuocPhuTai() != null && x.getThuocPhuTai() ? x.getPtTyLeOxy() : null);
     e.setTaoLuc(in(x.getTaoLuc()));

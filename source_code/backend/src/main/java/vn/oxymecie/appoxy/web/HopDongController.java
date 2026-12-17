@@ -257,6 +257,36 @@ public class HopDongController {
     });
   }
 
+  @Operation(summary = "Gửi đề nghị đưa HĐ Hoàn thành về Hiệu lực (chờ phê duyệt)")
+  @PostMapping("/hop-dong-ban/{id}/yeu-cau-hieu-luc")
+  public CommandResponse<Void> guiYcHieuLuc(@PathVariable String id, @Valid @RequestBody Req.LyDo r) {
+    return cmd.run("HDB.ycHieuLuc", c -> {
+      hdb.guiYeuCauVeHieuLuc(c, id, r.lyDo());
+      c.nhatKy("HopDongBan", id, "Đề nghị về Hiệu lực: " + r.lyDo());
+      return null;
+    });
+  }
+
+  @Operation(summary = "Duyệt đề nghị về Hiệu lực (HDB-03-ML)")
+  @PostMapping("/hop-dong-ban/{id}/yeu-cau-hieu-luc/duyet")
+  public CommandResponse<Void> duyetYcHieuLuc(@PathVariable String id) {
+    return cmd.run("HDB.duyetHieuLuc", c -> {
+      hdb.xuLyYeuCauVeHieuLuc(c, id, true);
+      c.nhatKy("HopDongBan", id, "Duyệt đề nghị về Hiệu lực");
+      return null;
+    });
+  }
+
+  @Operation(summary = "Từ chối đề nghị về Hiệu lực (HDB-03-ML)")
+  @PostMapping("/hop-dong-ban/{id}/yeu-cau-hieu-luc/tu-choi")
+  public CommandResponse<Void> tuChoiYcHieuLuc(@PathVariable String id) {
+    return cmd.run("HDB.tuChoiHieuLuc", c -> {
+      hdb.xuLyYeuCauVeHieuLuc(c, id, false);
+      c.nhatKy("HopDongBan", id, "Từ chối đề nghị về Hiệu lực");
+      return null;
+    });
+  }
+
   @Operation(summary = "Ghi nhận giao hàng → phiếu Xuất kho (HDB-04)", description = "Trừ theo lô chỉ định hoặc FIFO; chặn xuất quá tồn.")
   @PostMapping("/hop-dong-ban/{id}/giao-hang")
   public CommandResponse<PhieuKho> giaoHang(@PathVariable String id, @Valid @RequestBody Req.GiaoHang r) {

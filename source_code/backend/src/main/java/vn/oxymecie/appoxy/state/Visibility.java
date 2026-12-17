@@ -166,6 +166,9 @@ public final class Visibility {
     x.setGhiChu(h.getGhiChu());
     x.setCoTamUng(h.getCoTamUng());
     x.setLyDoHuy(h.getLyDoHuy());
+    x.setYcHieuLucNguoi(h.getYcHieuLucNguoi());
+    x.setYcHieuLucLuc(h.getYcHieuLucLuc());
+    x.setYcHieuLucLyDo(h.getYcHieuLucLyDo());
     x.setThuocPhuTai(h.getThuocPhuTai());
     x.setCongTy(h.getCongTy());
     x.setVeViec(h.getVeViec());
