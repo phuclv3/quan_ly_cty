@@ -5,7 +5,7 @@ import { map } from 'rxjs';
 import { Store } from '../core/store';
 import { TT, ttNhan } from '../core/trang-thai';
 import { MOC_HAN_MUA, apDungTuDongHdm, dnvtTinhTrang, donGiaVND, dotMuaDaTra, dotQuaHan, hdmCalc, hoSoThieu, ngayHieuLucHdm, loiDotTT, slDaNhap, thanhTienVND, tongSL } from '../core/calc';
-import { CL_DU_KIEN_HANG_VE, CL_NHAP_KHO, DongHangMua, DotTTMua, HopDongMua, LOAI_TIEN, LoaiTien, TrangThaiHDM, LOAI_HO_SO } from '../core/models';
+import { CL_DU_KIEN_HANG_VE, CongTyHd, CL_NHAP_KHO, DongHangMua, DotTTMua, HopDongMua, LOAI_TIEN, LoaiTien, TrangThaiHDM, LOAI_HO_SO } from '../core/models';
 import { fold, money, num, pct, todayIso, uid, viDate, vnd } from '../core/util';
 import { Kpi, Modal, MoneyInput, Pick, PickOption, TrangThai, PickGo } from '../shared/ui-kit';
 import { HoSoPanel, guiXoa } from '../shared/ho-so';
@@ -15,7 +15,7 @@ import { ThongTinHd, XemFileHd, taiFileCho } from '../shared/file-hd';
 import { COT_DONG_HANG, parseDanExcel, parseDongHang } from './hdm-util';
 import { HdmSuCo } from './hdm-su-co';
 import { docBang } from '../shared/excel';
-import { xuatXlsx } from '../shared/export';
+import { inHopDongMua, xuatXlsx } from '../shared/export';
 import { ThemDoiTac } from '../shared/them-doi-tac';
 import { Unsaved, canhBaoChuaLuu } from '../shared/unsaved';
 import { linkPhieuKho, maHangOpts } from '../kho/kho-util';
@@ -70,6 +70,9 @@ interface TraForm {
         <div class="actions">
           @if (saved()) {
             <button type="button" class="btn quiet" [disabled]="!coFileHd()" [attr.title]="coFileHd() ? null : 'Chưa có file hợp đồng'" (click)="xemFile.set(true)"><app-icon name="eye" [size]="16" /> Xem file hợp đồng</button>
+          }
+          @if (saved() && store.canView('hdmTab4')) {
+            <button type="button" class="btn quiet" [disabled]="!!lyDoKhongIn()" [attr.title]="lyDoKhongIn() || 'Xuất Hợp đồng / Đơn đặt hàng (Word) điền sẵn dữ liệu HĐ'" (click)="inHopDong()"><app-icon name="print" [size]="16" /> In {{ laHopDong() ? 'Hợp đồng' : 'Đơn đặt hàng' }}</button>
           }
           @if (canSave() && !isNew()) {
             @if (dirty() && !isNew()) { <button type="button" class="btn quiet" (click)="boThayDoi()">Bỏ thay đổi</button> }
@@ -179,6 +182,30 @@ interface TraForm {
                       @if (m.thuocPhuTai && ptDung(); as pt) { <span class="err">Đang là giá đầu vào của HĐ Phú Tài {{ pt.soHD }} — bỏ khỏi HĐ Phú Tài trước khi tắt.</span> }
                     </span>
                   </label>
+                </div>
+                <div class="field span-3">
+                  <span class="lbl">Công ty mua <small class="muted">(Bên A trên Hợp đồng / Đơn đặt hàng)</small></span>
+                  <div class="check-cards" role="radiogroup" aria-label="Công ty mua">
+                    @for (c of congTys; track c.k) {
+                      <label class="check-card" [class.on]="m.congTy === c.k" [class.off]="!edit()">
+                        <input type="radio" name="hdm-cong-ty" [checked]="m.congTy === c.k" [disabled]="!edit()" (change)="set('congTy', c.k)" />
+                        <span><b>{{ c.t }}</b></span>
+                      </label>
+                    }
+                  </div>
+                  @if (!m.congTy) { <span class="hint">Chưa chọn công ty — chưa in được Hợp đồng / Đơn đặt hàng.</span> }
+                </div>
+                <div class="field span-3">
+                  <label for="hdm-vv">Về việc <small class="muted">(in trên Hợp đồng)</small></label>
+                  <input id="hdm-vv" type="text" placeholder="VD: Cung cấp bình khí chuẩn" [value]="m.veViec ?? ''" [disabled]="!edit()" (input)="set('veViec', $any($event.target).value || undefined)" />
+                </div>
+                <div class="field span-3">
+                  <label for="hdm-tg">Thời gian giao hàng <small class="muted">(in trên Hợp đồng / Đơn đặt hàng)</small></label>
+                  <textarea id="hdm-tg" rows="2" [value]="m.thoiGianGiao ?? ''" [disabled]="!edit()" (input)="set('thoiGianGiao', $any($event.target).value || undefined)"></textarea>
+                </div>
+                <div class="field span-3">
+                  <label for="hdm-dd">Địa điểm giao hàng <small class="muted">(trống = kho của công ty mua)</small></label>
+                  <textarea id="hdm-dd" rows="2" [value]="m.diaDiemGiao ?? ''" [disabled]="!edit()" (input)="set('diaDiemGiao', $any($event.target).value || undefined)"></textarea>
                 </div>
               </div>
             </fieldset>
@@ -787,6 +814,25 @@ export class HdmDetail {
 
   protected readonly vats = [0, 8, 10] as const;
   protected readonly calc = computed(() => hdmCalc(this.f(), this.store.db()));
+  protected readonly congTys: { k: CongTyHd; t: string }[] = [
+    { k: 'PT', t: 'Phú Tài' },
+    { k: 'OXY', t: 'OXYMECIE' },
+    { k: 'KOXY', t: 'KHÍ OXYMECIE' },
+  ];
+  /** Tổng sau VAT ≥ 20 triệu in Hợp đồng, dưới đó in Đơn đặt hàng (đúng 20 triệu = Hợp đồng). */
+  protected readonly laHopDong = computed(() => Math.round(this.calc().tong * (1 + (this.f().vat ?? 0) / 100)) >= 20_000_000);
+  /** Bản in lấy theo dữ liệu đang nhập, không cần lưu. */
+  protected readonly lyDoKhongIn = computed(() => {
+    const s = this.saved();
+    if (!s) return 'Lưu HĐ trước khi in';
+    if (!this.f().congTy) return 'Chưa chọn công ty mua (Phú Tài / OXYMECIE / KHÍ OXYMECIE) ở tab Thông tin chung';
+    return '';
+  });
+  protected async inHopDong(loaiKhac = false): Promise<void> {
+    const s = this.saved();
+    if (!s) return;
+    await inHopDongMua(this.f(), this.laHopDong() !== loaiKhac ? 'hop-dong' : 'don-hang');
+  }
   /** File hợp đồng chọn khi HĐ chưa lưu — tải lên ngay sau lần Lưu đầu. */
   protected readonly fileCho = signal<File[]>([]);
   protected readonly xemFile = signal(false);

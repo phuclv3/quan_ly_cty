@@ -190,6 +190,9 @@ export interface HoaDon {
 /** Công ty sở hữu nguồn tiền: OXY = CTCP OXYMECIE Việt Nam, KOXY = CTCP Khí OXYMECIE. */
 export type CongTyNguon = 'OXY' | 'KOXY';
 
+/** Công ty bán của HĐ bán: thêm PT = Phú Tài. */
+export type CongTyHd = 'PT' | CongTyNguon;
+
 export interface NguonTien {
   id: string;
   ten: string;
@@ -658,6 +661,12 @@ export interface HopDongBan {
   thuocPhuTai?: boolean;
   /** HĐ Phú Tài: tỷ lệ % LN trước thuế OXY được hưởng (trống = 70). */
   ptTyLeOxy?: number;
+  /** Công ty bán (in biểu mẫu): PT = Phú Tài, OXY = OXYMECIE, KOXY = KHÍ OXYMECIE. */
+  congTy?: CongTyHd;
+  /** Thông tin in Hợp đồng / Đơn hàng. */
+  veViec?: string;
+  thoiGianGiao?: string;
+  diaDiemGiao?: string;
   /** Thuế TNDN nhập tay: thuế suất phẳng 0..1 × chênh lệch. Trống = tính theo công thức. */
   tyLeThueTay?: number;
   taoLuc: string;
@@ -753,6 +762,12 @@ export interface HopDongMua {
   /** Có tạm ứng: Ngày hiệu lực = ngày trả Đợt 1; không tạm ứng: = Ngày ký. */
   coTamUng?: boolean;
   ngayHieuLuc?: string;
+  /** Công ty mua (in biểu mẫu): PT = Phú Tài, OXY = OXYMECIE, KOXY = KHÍ OXYMECIE. */
+  congTy?: CongTyHd;
+  /** Thông tin in Hợp đồng / Đơn hàng. */
+  veViec?: string;
+  thoiGianGiao?: string;
+  diaDiemGiao?: string;
   dotTT: DotTTMua[];
   xuatHoaDon: 'Đã' | 'Chưa';
   checklist: ChecklistItem[];

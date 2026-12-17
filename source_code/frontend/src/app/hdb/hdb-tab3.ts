@@ -3,7 +3,7 @@ import { Store } from '../core/store';
 import { TT } from '../core/trang-thai';
 import { DongHangBan, DotTTBan, HopDongBan, LCP_HOA_HONG, PhieuThuChi } from '../core/models';
 import { Buoc, NGAY_DOI_CONG_THUC_THUE, TYLE_THUE_CU, apDungTuDongHdb, phieuHoaHong, congNgay, dotBanDaThu, dotQuaHan, hdbCalc, kiemTraDongBan, loiDotTT, loConHang, tongDongBan, tongDongBanTH } from '../core/calc';
-import { xemThuToTrinhHdb } from '../shared/export';
+import { inDeNghiThanhToan, xemThuToTrinhHdb } from '../shared/export';
 import { money, pct, sum, todayIso, uid, viDate } from '../core/util';
 import { BuocTable, Kpi, MoneyInput, Pick, TrangThai } from '../shared/ui-kit';
 import { maHangOpts, moTaMa } from '../kho/kho-util';
@@ -291,6 +291,9 @@ interface ThuNhap {
                 </td>
                 <td>
                   <div class="btn-row">
+                    @if (saved()) {
+                      <button type="button" class="btn sm quiet" [disabled]="!!lyDoKhongIn()" [attr.title]="lyDoKhongIn() || 'In Đề nghị thanh toán đợt ' + d.dot" (click)="inDeNghi(d.dot)"><app-icon name="print" [size]="16" /> In đề nghị TT</button>
+                    }
                     @if (store.canEdit('hdbThucThu')) { <button type="button" class="btn sm" [disabled]="!thuSua(d)" [attr.title]="lyDoKhongThu(d)" (click)="ghiThu(d.dot)">Ghi thực thu</button> }
                     @if (edit() && last && !d.soTienThu && !d.phieuThuId) {
                       <button type="button" class="icon-btn sm" aria-label="Xoá đợt" (click)="xoaDot(i)"><app-icon name="trash" [size]="16" /></button>
@@ -552,8 +555,19 @@ export class HdbTab3 {
 
   // ── Thực thu (Kế toán) ──
   private readonly thuNhap = signal<Record<number, ThuNhap>>({});
-  private dotLuu(dot: number): DotTTBan | undefined {
+  protected dotLuu(dot: number): DotTTBan | undefined {
     return this.saved()?.dotTT.find((x) => x.dot === dot);
+  }
+  /** Lý do nút In đề nghị TT đang mờ (rỗng = in được). Bản in lấy theo dữ liệu đã lưu. */
+  protected readonly lyDoKhongIn = computed(() => {
+    const s = this.saved();
+    if (!s) return 'Lưu HĐ trước khi in';
+    if (!this.f().congTy) return 'Chưa chọn công ty (Phú Tài / OXYMECIE / KHÍ OXYMECIE) ở tab Thông tin chung';
+    return '';
+  });
+  protected async inDeNghi(dot: number): Promise<void> {
+    const s = this.saved();
+    if (s) await inDeNghiThanhToan(this.f(), dot);
   }
   protected readonly chuaLuuDot = computed(() => this.f().dotTT.some((d) => !this.dotLuu(d.dot)));
   /** Số phiếu Thu bấm được (mở popup ở Sổ quỹ) khi có quyền xem Sổ quỹ. */

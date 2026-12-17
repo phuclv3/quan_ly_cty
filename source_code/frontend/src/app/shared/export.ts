@@ -140,6 +140,22 @@ export const xemThuToTrinhHdb = (hd: unknown) => tai('POST', '/hop-dong-ban/to-t
 /** Tờ trình chi phí kinh doanh của HĐ bán đã lưu (Word, theo mẫu). */
 export const xuatToTrinhHdb = (id: string) => tai('GET', `/hop-dong-ban/${encodeURIComponent(id)}/to-trinh`, undefined, 'to-trinh.docx');
 
+/** Hợp đồng / Đơn hàng bán (Word) điền từ dữ liệu HĐ đang nhập (không cần lưu trước), theo công ty đã chọn. */
+export const inHopDongBan = (hd: unknown, loai: 'auto' | 'hop-dong' | 'don-hang' = 'auto') =>
+  tai('POST', `/hop-dong-ban/in/hop-dong?loai=${loai}`, hd, 'hop-dong.docx');
+
+/** Hợp đồng / Đơn đặt hàng của HĐ mua (Word): Bên A = công ty đã chọn, Bên B = NCC. */
+export const inHopDongMua = (hd: unknown, loai: 'auto' | 'hop-dong' | 'don-hang' = 'auto') =>
+  tai('POST', `/hop-dong-mua/in/hop-dong?loai=${loai}`, hd, 'hop-dong-mua.docx');
+
+/** Đề nghị thanh toán một đợt của HĐ bán (Word), từ dữ liệu HĐ đang nhập. */
+export const inDeNghiThanhToan = (hd: unknown, dot: number) =>
+  tai('POST', `/hop-dong-ban/in/de-nghi-thanh-toan?dot=${dot}`, hd, 'de-nghi-thanh-toan.docx');
+
+/** Biên bản giao hàng theo một yêu cầu xuất kho đã được kho chấp nhận (Word). */
+export const inBienBanGiaoHang = (id: string, yc: string) =>
+  tai('GET', `/hop-dong-ban/${encodeURIComponent(id)}/in/bien-ban-giao-hang?yc=${encodeURIComponent(yc)}`, undefined, 'bien-ban-giao-hang.docx');
+
 /** PDF phiếu nhập / xuất kho — backend dựng từ phiếu đã lưu. Lỗi trả về trong `loi`. */
 export async function xemPhieuKhoPdf(id: string): Promise<{ blob: Blob | null; loi: string }> {
   try {

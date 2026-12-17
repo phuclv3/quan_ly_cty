@@ -1749,3 +1749,7 @@ button.bell { cursor: pointer; font: inherit; padding: 0; }
 :root[data-theme='dark'] :is(.blk, .form-sec, .ycp-d, .ycp-ld, .blk .tbl-wrap) { background: var(--surf); }
 :root[data-theme='dark'] :is(.blk, .form-sec) { border-color: var(--line); box-shadow: none; }
 :root[data-theme='dark'] :is(.modal-body:has(> .blk, > .cols), .form-card) { background: var(--surf-2); }
+
+/* Chọn 1 trong 3 công ty (HĐ bán) */
+.check-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .check-cards { grid-template-columns: 1fr; } }

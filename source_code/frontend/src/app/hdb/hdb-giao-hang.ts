@@ -8,6 +8,7 @@ import { Confirm } from '../shared/confirm';
 import { guiXoa } from '../shared/ho-so';
 import { Modal, Pick, PickOption, TrangThai } from '../shared/ui-kit';
 import { Icon } from '../shared/icon';
+import { inBienBanGiaoHang } from '../shared/export';
 import { NguoiThem } from '../shared/nguoi-them';
 import { TepDinhKem } from '../shared/tep-dinh-kem';
 import { RouterLink } from '@angular/router';
@@ -104,6 +105,9 @@ const dongRong = (): DongNhap => ({ loaiHang: '', lo: '', soLuong: 0, tenTrenHD:
                   </td>
                   <td>{{ y.ngayGiao ? viDate(y.ngayGiao) : '—' }}</td>
                   <td>
+                    @if ((y.trangThai === TT.DA_XUAT_KHO || y.trangThai === TT.DA_GIAO_HANG) && store.canView('hdbTab3')) {
+                      <button type="button" class="btn sm quiet" [disabled]="!h().congTy" [attr.title]="h().congTy ? 'In Biên bản giao hàng theo yêu cầu này' : 'Chưa chọn công ty (Phú Tài / OXYMECIE / KHÍ OXYMECIE) ở tab Thông tin chung'" (click)="inBienBan(y.id)"><app-icon name="print" [size]="16" /> In biên bản giao hàng</button>
+                    }
                     @if (y.trangThai === TT.CHO_KHO && store.canEdit('hdbGiaoHang', h().sale) && !khoa()) {
                       <button type="button" class="btn sm quiet" (click)="rutYC(y)">Rút yêu cầu</button>
                     }
@@ -232,7 +236,7 @@ const dongRong = (): DongNhap => ({ loaiHang: '', lo: '', soLuong: 0, tenTrenHD:
       </div>
       @if (goiY()) { <p class="note info">Đã gợi ý sẵn các dòng {{ h().dongHang?.length ? 'sản phẩm của HĐ' : 'từ HĐ Mua liên quan' }} (trừ phần đã giao) — chỉ những dòng kho còn hàng. Sửa / xoá dòng nếu cần.</p> }
       @if (chuaCoHang().length) {
-        <p class="note warn">Chưa có trong kho: {{ chuaCoHang().join('; ') }} → cần đề nghị cấp vật tư → mua hàng → nhập kho rồi mới giao (Tab 3 / Tab 5).</p>
+        <p class="note warn">Chưa có trong kho: {{ chuaCoHang().join('; ') }} → cần đề nghị cấp vật tư → mua hàng → nhập kho rồi mới giao (tab Giá trị &amp; Thanh toán / tab HĐ mua).</p>
       }
       <div class="tbl-wrap">
       <table class="tbl compact gh-tbl">
@@ -281,6 +285,9 @@ export class HdbGiaoHang {
   readonly h = input.required<HopDongBan>();
   /** Đã khoá (tất toán / chờ xoá). */
   readonly khoa = input(false);
+  protected async inBienBan(yc: string): Promise<void> {
+    await inBienBanGiaoHang(this.h().id, yc);
+  }
 
   protected readonly viDate = viDate;
   protected readonly num = num;

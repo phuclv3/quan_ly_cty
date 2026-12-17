@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 import { Store } from '../core/store';
 import { TT, ttNhan } from '../core/trang-thai';
-import { HopDongBan } from '../core/models';
+import { CongTyHd, HopDongBan } from '../core/models';
 import { PickGo, PickOption } from '../shared/ui-kit';
 import { ThemDoiTac } from '../shared/them-doi-tac';
 import { KetQuaMST, TraMst } from '../shared/tra-mst';
@@ -87,13 +87,18 @@ import { viDate } from '../core/util';
       <legend>Phân loại &amp; ghi chú</legend>
       <div class="form-grid">
         <div class="field full">
-          <label class="check-card" [class.on]="f().thuocPhuTai" [class.off]="!edit()">
-            <input type="checkbox" [checked]="!!f().thuocPhuTai" [disabled]="!edit()" (change)="set('thuocPhuTai', $any($event.target).checked)" />
-            <span>
-              <b>Thuộc Phú Tài</b>
-              <span class="hint">Đánh dấu HĐ bán này thuộc Phú Tài.</span>
-            </span>
-          </label>
+          <div class="check-cards" role="radiogroup" aria-label="Công ty bán">
+            @for (c of congTys; track c.k) {
+              <label class="check-card" [class.on]="f().congTy === c.k" [class.off]="!edit()">
+                <input type="radio" name="hdb-cong-ty" [checked]="f().congTy === c.k" [disabled]="!edit()" (change)="chonCongTy(c.k)" />
+                <span>
+                  <b>Thuộc {{ c.t }}</b>
+                  <span class="hint">Đánh dấu HĐ bán này thuộc {{ c.t }}.</span>
+                </span>
+              </label>
+            }
+          </div>
+          @if (!f().congTy) { <span class="hint">Chưa chọn công ty — chưa in được Hợp đồng / Đơn hàng.</span> }
         </div>
         @if (f().thuocPhuTai) {
           <div class="field">
@@ -102,6 +107,18 @@ import { viDate } from '../core/util';
             <span class="hint">Tính trên lợi nhuận trước thuế của HĐ Phú Tài; để trống = 70%.</span>
           </div>
         }
+        <div class="field full">
+          <label for="hdb-vv">Về việc <small class="muted">(in trên Hợp đồng)</small></label>
+          <input id="hdb-vv" type="text" placeholder="VD: Cung cấp bình khí chuẩn" [value]="f().veViec ?? ''" [disabled]="!edit()" (input)="set('veViec', $any($event.target).value || undefined)" />
+        </div>
+        <div class="field">
+          <label for="hdb-tg">Thời gian giao hàng <small class="muted">(in trên Hợp đồng)</small></label>
+          <textarea id="hdb-tg" rows="2" placeholder="VD: Từ 60-90 ngày kể từ ngày Hợp đồng có hiệu lực." [value]="f().thoiGianGiao ?? ''" [disabled]="!edit()" (input)="set('thoiGianGiao', $any($event.target).value || undefined)"></textarea>
+        </div>
+        <div class="field">
+          <label for="hdb-dd">Địa điểm giao hàng <small class="muted">(in trên Hợp đồng)</small></label>
+          <textarea id="hdb-dd" rows="2" [value]="f().diaDiemGiao ?? ''" [disabled]="!edit()" (input)="set('diaDiemGiao', $any($event.target).value || undefined)"></textarea>
+        </div>
         <div class="field full">
           <label for="hdb-gc">Ghi chú</label>
           <textarea id="hdb-gc" rows="2" [value]="f().ghiChu" [disabled]="!edit()" (input)="set('ghiChu', $any($event.target).value)"></textarea>
@@ -145,6 +162,15 @@ export class HdbTab1 {
   protected readonly suaMst = computed(() => this.edit() && !this.khoaDinhDanh() && !!this.f().maKH);
   protected readonly khMst = computed(() => !!this.store.khById(this.f().maKH)?.mst?.trim());
 
+  protected readonly congTys: { k: CongTyHd; t: string }[] = [
+    { k: 'PT', t: 'Phú Tài' },
+    { k: 'OXY', t: 'OXYMECIE' },
+    { k: 'KOXY', t: 'KHÍ OXYMECIE' },
+  ];
+  /** Chọn 1 trong 3 công ty; cờ thuocPhuTai luôn khớp với congTy (logic Phú Tài giữ nguyên). */
+  protected chonCongTy(k: CongTyHd): void {
+    this.f.update((h) => ({ ...h, congTy: k, thuocPhuTai: k === 'PT' }));
+  }
   protected set<K extends keyof HopDongBan>(k: K, v: HopDongBan[K]): void {
     this.f.update((h) => {
       const next = { ...h, [k]: v };

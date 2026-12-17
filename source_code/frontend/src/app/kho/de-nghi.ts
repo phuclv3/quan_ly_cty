@@ -22,7 +22,7 @@ const TT_OPTS = ['Chờ mua', 'Đang mua một phần', 'Đã lên HĐ mua', TT.
   imports: [FilterBar, Pager, TrangThai, RouterLink],
   template: `
     <div class="note info">
-      <span>Hàng không có trong kho → <b>Đề nghị cấp vật tư</b> (gửi từ HĐ bán, Tab 3) → <b>HĐ mua</b> (bấm "Tạo HĐ mua", hoặc ở HĐ mua chọn "Lấy từ đề nghị" để gom nhiều đề nghị)
+      <span>Hàng không có trong kho → <b>Đề nghị cấp vật tư</b> (gửi từ HĐ bán, tab Giá trị &amp; Thanh toán) → <b>HĐ mua</b> (bấm "Tạo HĐ mua", hoặc ở HĐ mua chọn "Lấy từ đề nghị" để gom nhiều đề nghị)
       → Nhập kho → Giao hàng.</span>
     </div>
     <div class="section-title">

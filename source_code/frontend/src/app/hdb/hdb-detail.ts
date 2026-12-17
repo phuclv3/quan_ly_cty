@@ -12,7 +12,7 @@ import { Confirm } from '../shared/confirm';
 import { HoSoPanel, guiXoa } from '../shared/ho-so';
 import { TrangThai } from '../shared/ui-kit';
 import { Icon } from '../shared/icon';
-import { xemThuToTrinhHdb } from '../shared/export';
+import { inHopDongBan, xemThuToTrinhHdb } from '../shared/export';
 import { ThongTinHd, XemFileHd, taiFileCho } from '../shared/file-hd';
 import { HdbTab1 } from './hdb-tab1';
 import { HdbGiaoHang } from './hdb-giao-hang';
@@ -25,10 +25,11 @@ import { Unsaved, canhBaoChuaLuu } from '../shared/unsaved';
 import { KiemTra } from '../shared/kiem-tra';
 
 const TABS = [
+  // Khoá k giữ nguyên (link ?tab=… cũ vẫn chạy); số hiển thị theo thứ tự mảng.
   { k: '1', t: 'Thông tin chung' },
-  { k: '2', t: 'Lưu trữ hồ sơ' },
   { k: '3', t: 'Giá trị & Thanh toán' },
   { k: '4', t: 'Chi phí thực hiện' },
+  { k: '2', t: 'Lưu trữ hồ sơ' },
   { k: '5', t: 'HĐ mua & đề nghị vật tư' },
 ];
 
@@ -61,6 +62,9 @@ const TABS = [
         <div class="actions">
           @if (saved()) {
             <button type="button" class="btn quiet" [disabled]="!coFileHd()" [attr.title]="coFileHd() ? null : 'Chưa có file hợp đồng'" (click)="xemFile.set(true)"><app-icon name="eye" [size]="16" /> Xem file hợp đồng</button>
+            @if (saved() && xemTien()) {
+              <button type="button" class="btn quiet" [disabled]="!!lyDoKhongIn()" [attr.title]="lyDoKhongIn() || 'Xuất Hợp đồng (Word) điền sẵn dữ liệu HĐ'" (click)="inHopDong()"><app-icon name="print" [size]="16" /> In {{ laHopDong() ? 'Hợp đồng' : 'Đơn hàng' }}</button>
+            }
             <button type="button" class="btn quiet" (click)="xuatToTrinh()"><app-icon name="download" [size]="16" /> Xem tờ trình</button>
           }
           @if (saved() && dirty() && (edit1() || edit3())) {
@@ -137,7 +141,7 @@ const TABS = [
       } @else {
       <div class="tabs" role="tablist">
         @for (t of tabs(); track t.k) {
-          <button type="button" role="tab" [class.on]="tab() === t.k" [attr.aria-selected]="tab() === t.k" (click)="setTab(t.k)">{{ t.k }}. {{ t.t }}</button>
+          <button type="button" role="tab" [class.on]="tab() === t.k" [attr.aria-selected]="tab() === t.k" (click)="setTab(t.k)">{{ $index + 1 }}. {{ t.t }}</button>
         }
       </div>
 
@@ -196,7 +200,7 @@ const TABS = [
           <section class="card">
             <div class="section-title">
               <h2>Đề nghị cấp vật tư</h2>
-              <span class="sub">Hàng thiếu trong kho → đề nghị → HĐ mua. Gửi đề nghị ở Tab 3 (bảng Sản phẩm).</span>
+              <span class="sub">Hàng thiếu trong kho → đề nghị → HĐ mua. Gửi đề nghị ở tab Giá trị &amp; Thanh toán (bảng Sản phẩm).</span>
             </div>
             <div class="tbl-wrap">
               <table class="tbl compact">
@@ -219,7 +223,7 @@ const TABS = [
                       </td>
                     </tr>
                   } @empty {
-                    <tr><td colspan="6" class="muted">Chưa có đề nghị cấp vật tư. Khi Tab 3 báo "Cần mua" (đỏ), bấm "Gửi đề nghị cấp vật tư".</td></tr>
+                    <tr><td colspan="6" class="muted">Chưa có đề nghị cấp vật tư. Khi tab Giá trị &amp; Thanh toán báo "Cần mua" (đỏ), bấm "Gửi đề nghị cấp vật tư".</td></tr>
                   }
                 </tbody>
               </table>
@@ -377,6 +381,21 @@ export class HdbDetail {
   protected readonly xemFile = signal(false);
   protected readonly coFileHd = computed(() => !!this.saved() && (this.store.hoSoCua('HDB', this.saved()!.id, 'Hợp đồng')?.files.length ?? 0) > 0);
   /** Tờ trình (Word) theo số liệu đang hiển thị (kể cả chưa lưu) — backend dựng từ mẫu. */
+  /** Lý do nút In đang mờ (rỗng = in được). Bản in lấy theo dữ liệu đang nhập, không cần lưu. */
+  protected readonly lyDoKhongIn = computed(() => {
+    const s = this.saved();
+    if (!s) return 'Lưu HĐ trước khi in';
+    if (!this.f().congTy) return 'Chưa chọn công ty (Phú Tài / OXYMECIE / KHÍ OXYMECIE) ở tab Thông tin chung';
+    return '';
+  });
+  /** Tổng sau VAT ≥ 20 triệu in Hợp đồng, dưới đó in Đơn hàng (đúng 20 triệu = Hợp đồng). */
+  protected readonly laHopDong = computed(() => this.c().sauVAT >= 20_000_000);
+  protected async inHopDong(loaiKhac = false): Promise<void> {
+    const s = this.saved();
+    if (!s) return;
+    const hd = this.laHopDong() !== loaiKhac;
+    await inHopDongBan(this.f(), hd ? 'hop-dong' : 'don-hang');
+  }
   protected async xuatToTrinh(): Promise<void> {
     const s = this.saved();
     if (!s) return;
