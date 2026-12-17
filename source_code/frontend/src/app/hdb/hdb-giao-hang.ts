@@ -37,6 +37,9 @@ const dongRong = (): DongNhap => ({ loaiHang: '', lo: '', soLuong: 0, tenTrenHD:
       <div class="section-title">
         <h2>Giao hàng <small class="sub">Có hàng trong kho → phiếu xuất kho → giao (ngày giao = ngày phiếu)</small></h2>
         <div class="btn-row">
+          @if (store.canView('hdbTab3')) {
+            <button type="button" class="btn sm quiet" [disabled]="!ycDaXuat() || !h().congTy" [attr.title]="lyDoKhongIn()" (click)="ycDaXuat() && inBienBan(ycDaXuat()!.id)"><app-icon name="print" [size]="16" /> In Biên bản giao hàng</button>
+          }
           @if (store.canEdit('hdbGiaoHang', h().sale)) {
             <button type="button" class="btn sm" [disabled]="!coTheGuiYC()" [attr.title]="lyDoKhongGuiYC()" (click)="moYC()"><app-icon name="send" [size]="16" /> Gửi yêu cầu xuất kho</button>
             <button type="button" class="btn sm quiet" [disabled]="!coTheGiao()" [attr.title]="lyDoKhongGiao()" (click)="mo()"><app-icon name="truck" [size]="16" /> Ghi nhận giao hàng</button>
@@ -382,6 +385,14 @@ export class HdbGiaoHang {
       .filter((y) => y.hdbId === this.h().id)
       .sort((a, b) => (a.ngayGui === b.ngayGui ? (a.soYC < b.soYC ? 1 : -1) : a.ngayGui < b.ngayGui ? 1 : -1)),
   );
+  /** Yêu cầu mới nhất đã được kho chấp nhận xuất (Đã xuất kho / Đã giao hàng) — in biên bản theo yêu cầu này. */
+  protected readonly ycDaXuat = computed(() => this.yeuCaus().find((y) => y.trangThai === TT.DA_XUAT_KHO || y.trangThai === TT.DA_GIAO_HANG) ?? null);
+  protected readonly lyDoKhongIn = computed(() => {
+    const y = this.ycDaXuat();
+    if (!y) return 'Chưa có yêu cầu xuất kho nào được kho chấp nhận — chưa in được biên bản';
+    if (!this.h().congTy) return 'Chưa chọn công ty (Phú Tài / OXYMECIE / KHÍ OXYMECIE) ở tab Thông tin chung';
+    return `In Biên bản giao hàng theo yêu cầu ${y.soYC}`;
+  });
   protected readonly ycOpen = signal(false);
   protected readonly ycDong = signal<{ loaiHang: string; soLuong: number; tenTrenHD: string; phuKien: boolean }[]>([]);
   protected readonly ycGhiChu = signal('');
