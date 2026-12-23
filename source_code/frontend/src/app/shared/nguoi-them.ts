@@ -23,7 +23,7 @@ import { Icon } from './icon';
     .tag-me, .tag-u { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: #fff; border: 1px solid var(--line-2); font-size: 12.5px; }
     .tag-me i { color: var(--ink-3); font-style: normal; }
     .tag-u button { border: 0; background: none; cursor: pointer; font-size: 15px; line-height: 1; color: var(--ink-3); padding: 0 0 0 2px; }
-    .tag-u button:hover { color: #c0392b; }
+    .tag-u button:hover { color: var(--p-c0392b, #c0392b); }
     .box { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line-2); color: var(--ink-3); }
     .box.open { border-color: var(--k-b1); box-shadow: 0 0 0 3px rgba(75, 176, 79, 0.18); }
     .box input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; background: transparent; box-shadow: none; padding: 0; font-size: 13px; color: var(--ink); }

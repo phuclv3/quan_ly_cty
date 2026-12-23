@@ -196,9 +196,9 @@ const cuoiThang = (nam: number, thang: number) => `${nam}-${pad(thang)}-${pad(ne
     .kv { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .k .s { font-size: 11.5px; color: var(--ink-3); }
     .pill { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--g-dark); }
-    .pill.xau { color: #a3261d; }
+    .pill.xau { color: var(--p-a3261d, #a3261d); }
     .dl { font-style: normal; font-weight: 700; color: var(--p-1f7a45, #1f7a45); margin-right: 6px; }
-    .dl.xau { color: #a3261d; }
+    .dl.xau { color: var(--p-a3261d, #a3261d); }
     .spark { width: 80px; height: 28px; flex: 0 0 auto; }
     .spark polyline { fill: none; stroke: var(--p-1f9d55, #1f9d55); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
     .row-a { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-bottom: 14px; }
@@ -239,7 +239,7 @@ const cuoiThang = (nam: number, thang: number) => `${nam}-${pad(thang)}-${pad(ne
     .st { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; background: var(--mute-bg); color: var(--mute-fg); }
     .st.ok { background: var(--p-dff3e4, #dff3e4); color: var(--p-17663f, #17663f); }
     .st.warn { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
-    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: var(--p-a3261d, #a3261d); }
   `,
 })
 export class KhoBaoCao {

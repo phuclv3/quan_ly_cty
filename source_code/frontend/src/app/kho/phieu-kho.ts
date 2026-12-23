@@ -52,7 +52,7 @@ const quyenSua = (p: PhieuKho): Perm =>
         <div class="tbl-wrap">
         <table class="tbl freeze">
           <thead>
-            <tr>@if (chonDuoc()) { <th style="width:36px"><input type="checkbox" aria-label="Chọn cả trang" [checked]="cn.du(idTrang())" (change)="cn.chonTat(idTrang(), $any($event.target).checked)" /></th> }<th style="min-width:130px">Số phiếu</th><th style="width:96px">Ngày</th><th>Nguồn gốc</th><th>{{ loai() === 'Nhập' ? 'HĐ mua / Số hoá đơn' : 'HĐ bán' }}</th><th>Vị trí kho</th><th style="min-width:240px">Hàng hoá · Thông số kỹ thuật</th><th class="num">Số dòng</th><th class="num">Tổng SL</th><th class="num">{{ loai() === 'Nhập' ? 'Giá trị nhập' : 'Giá vốn' }}</th><th>Người thực hiện</th><th>Trạng thái</th></tr>
+            <tr>@if (chonDuoc()) { <th style="width:36px"><input type="checkbox" aria-label="Chọn cả trang" [checked]="cn.du(idTrang())" (change)="cn.chonTat(idTrang(), $any($event.target).checked)" /></th> }<th style="min-width:130px">Số phiếu</th><th style="width:1%;white-space:nowrap">Ngày</th><th>Nguồn gốc</th><th>{{ loai() === 'Nhập' ? 'HĐ mua / Số hoá đơn' : 'HĐ bán' }}</th><th>Vị trí kho</th><th style="min-width:240px">Hàng hoá · Thông số kỹ thuật</th><th class="num">Số dòng</th><th class="num">Tổng SL</th><th class="num">{{ loai() === 'Nhập' ? 'Giá trị nhập' : 'Giá vốn' }}</th><th>Người thực hiện</th><th>Trạng thái</th></tr>
           </thead>
           <tbody>
             @for (p of pg.items(); track p.id) {
@@ -61,7 +61,7 @@ const quyenSua = (p: PhieuKho): Perm =>
                 <td (click)="$event.stopPropagation()">@if (xoaDuoc(p)) { <input type="checkbox" [attr.aria-label]="'Chọn ' + p.soPhieu" [checked]="cn.co(p.id)" (change)="cn.flip(p.id)" /> }</td>
               }
                 <td style="white-space:nowrap"><b>{{ p.soPhieu }}</b></td>
-                <td style="white-space:nowrap">{{ viDate(p.ngay) }}</td>
+                <td class="ngay" style="white-space:nowrap">{{ viDate(p.ngay) }}</td>
                 <td>{{ p.nguonGoc }}</td>
                 <td>
                   @if (hd(p); as h) { <a [routerLink]="h.link" (click)="$event.stopPropagation()">{{ h.so }}</a> } @else if (!p.soHoaDon) { — }

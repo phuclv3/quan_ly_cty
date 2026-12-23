@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, afterNextRender, inject, viewChild } from '@angular/core';
-import { samuraiBat } from '../core/theme';
+import { samuraiHien } from '../core/theme';
 
 /**
  * Hai samurai đấu kiếm trên thanh trên (canvas phủ cố định, không bắt chuột).
@@ -1533,7 +1533,7 @@ export class SamuraiDauKiem implements OnDestroy {
     const khung = (now: number) => {
       this.raf = requestAnimationFrame(khung);
       const dt = Math.min(0.033, (now - trUoc) / 1000); trUoc = now;
-      const bat_ = samuraiBat() && window.innerWidth >= 760 && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden;
+      const bat_ = samuraiHien() && window.innerWidth >= 760 && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden;
       if (!bat_) { canvas.style.display = 'none'; khoiTao = false; return; }
       canvas.style.display = 'block';
       tuoiBay -= dt;

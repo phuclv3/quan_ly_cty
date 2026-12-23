@@ -202,7 +202,7 @@ const GIAI_DOAN_VUONG = ['Giao hàng', 'Nghiệm thu', 'Thanh toán', 'Tất to�
     .chip-f { border: 0; border-radius: 999px; padding: 6px 14px; background: var(--surf); font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
     .chip-f.on { background: var(--g-dark); color: #fff; }
     .chip-f.dk { background: var(--p-e2f3e9, #e2f3e9); color: var(--p-17663f, #17663f); }
-    .chip-f.ps { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .chip-f.ps { background: var(--p-fbe4e1, #fbe4e1); color: var(--p-a3261d, #a3261d); }
     .chip-f.dk.on { background: var(--p-17663f, #17663f); color: #fff; }
     .chip-f.ps.on { background: #a3261d; color: #fff; }
     .grow { flex: 1 1 auto; }
@@ -226,7 +226,7 @@ const GIAI_DOAN_VUONG = ['Giao hàng', 'Nghiệm thu', 'Thanh toán', 'Tất to�
     .st.info { background: var(--p-dce9f8, #dce9f8); color: var(--p-2c5d94, #2c5d94); }
     .st.ok { background: var(--p-dff3e4, #dff3e4); color: var(--p-17663f, #17663f); }
     .st.warn { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
-    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: var(--p-a3261d, #a3261d); }
     .st.done { background: var(--p-2f3a36, #2f3a36); color: #fff; }
     .ps-tag { display: table; margin-top: 4px; }
     .pt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }

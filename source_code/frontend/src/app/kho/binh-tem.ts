@@ -73,7 +73,7 @@ interface Form {
     .sub2 { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
     .st { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap; background: var(--mute-bg); color: var(--mute-fg); }
     .st.ok { background: var(--p-dff3e4, #dff3e4); color: var(--p-17663f, #17663f); }
-    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: var(--p-a3261d, #a3261d); }
     .legend { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-3); }
     .luoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
     .luoi .wide { grid-column: 1 / -1; }

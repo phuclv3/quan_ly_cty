@@ -63,7 +63,7 @@ const NGUON_TEN: Record<NguonViec, string> = { HDB: 'HĐ BÁN', HDM: 'HĐ MUA', 
      .schips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
      .schips button{display:inline-flex;gap:6px;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf);cursor:pointer;font-size:14.5px;color:var(--ink-2)}
      .schips button.on{background:var(--g-ink);border-color:var(--g-ink);color:#fff;font-weight:700}
-     .schips button.flag{border-color:#e8b3ae;background:var(--p-fdeceb, #fdeceb);color:#a3261d}.schips button.flag.on{background:#a3261d;border-color:#a3261d;color:#fff}
+     .schips button.flag{border-color:#e8b3ae;background:var(--p-fdeceb, #fdeceb);color:var(--p-a3261d, #a3261d)}.schips button.flag.on{background:#a3261d;border-color:#a3261d;color:#fff}
      .vfil{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
      .vfil .sr-in{display:flex;align-items:center;gap:8px;flex:1 1 260px;height:42px;padding:0 14px;border-radius:999px;background:var(--panel);color:var(--ink-3)}
      .vfil .sr-in input:not([type='checkbox']){flex:1;min-width:0;height:100%;padding:0;border:0;background:transparent;box-shadow:none;outline:0;border-radius:0}
@@ -81,10 +81,10 @@ const NGUON_TEN: Record<NguonViec, string> = { HDB: 'HĐ BÁN', HDM: 'HĐ MUA', 
      .who{display:flex;align-items:center;gap:6px}.av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10.5px;font-weight:700;flex:0 0 auto}
      .st{display:inline-block;padding:1px 10px;border-radius:7px;font-size:13px;font-weight:600;white-space:nowrap}
      .st.cbd{background:var(--p-e6eaf0, #e6eaf0);color:var(--p-56657a, #56657a)}.st.dl{background:var(--p-dcebfa, #dcebfa);color:var(--p-1d5a99, #1d5a99)}.st.cd{background:var(--p-fbf0d6, #fbf0d6);color:var(--p-8a5a00, #8a5a00)}.st.ht{background:var(--p-fde8c8, #fde8c8);color:var(--p-8a4a00, #8a4a00)}
-     .fl{display:inline-block;white-space:nowrap;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--p-fdeceb, #fdeceb);color:#a3261d;border:1px solid var(--p-f0b8b3, #f0b8b3)}
+     .fl{display:inline-block;white-space:nowrap;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--p-fdeceb, #fdeceb);color:var(--p-a3261d, #a3261d);border:1px solid var(--p-f0b8b3, #f0b8b3)}
      .fl.cd{background:var(--p-fbf0d6, #fbf0d6);color:var(--p-8a5a00, #8a5a00);border-color:#ecd49a}
      .pr{display:inline-block;padding:1px 10px;border-radius:7px;font-size:13px;font-weight:600}
-     .pr.cao{background:var(--p-fde0dd, #fde0dd);color:#a3261d}.pr.tb{background:var(--p-fbf0d6, #fbf0d6);color:var(--p-8a5a00, #8a5a00)}.pr.thap{background:var(--p-ebeff4, #ebeff4);color:var(--p-56657a, #56657a)}
+     .pr.cao{background:var(--p-fde0dd, #fde0dd);color:var(--p-a3261d, #a3261d)}.pr.tb{background:var(--p-fbf0d6, #fbf0d6);color:var(--p-8a5a00, #8a5a00)}.pr.thap{background:var(--p-ebeff4, #ebeff4);color:var(--p-56657a, #56657a)}
      .legend{margin-top:10px;font-size:12.5px;color:var(--ink-3);display:grid;gap:2px}
      .tg{display:inline-block;padding:1px 10px;border-radius:7px;font-size:13px;font-weight:600;background:var(--surf-3);color:var(--ink-2)}.tg.gd{background:var(--p-fdf1d8, #fdf1d8);color:var(--p-8a5a00, #8a5a00)}
      .bh{display:flex;gap:10px;justify-content:space-between;align-items:baseline;margin-bottom:2px;font-size:13px}
@@ -101,16 +101,16 @@ const NGUON_TEN: Record<NguonViec, string> = { HDB: 'HĐ BÁN', HDM: 'HĐ MUA', 
      .cbc{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surf);cursor:pointer;color:var(--ink)}
      .cbc small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}.cbc b{font-size:30px;line-height:1.1}.cbc span{font-size:12.5px;color:var(--ink-3)}
      .cbc.all{background:var(--g-ink);border-color:var(--g-ink);color:#fff}.cbc.all span{color:#d6ecdc}
-     .cbc.p0 b{color:#c0392b}.cbc.p1 b{color:var(--ink)}.cbc.p2 b{color:var(--ink)}
+     .cbc.p0 b{color:var(--p-c0392b, #c0392b)}.cbc.p1 b{color:var(--ink)}.cbc.p2 b{color:var(--ink)}
      .cbc.sel{box-shadow:0 0 0 2px var(--g-ink)}
      .cbc .dot,.cbg .dot,.cbs .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor}
-     .cbc.p0 small{color:#c0392b}.cbc.p1 small{color:#c8661b}.cbc.p2 small{color:var(--p-b8860b, #b8860b)}
+     .cbc.p0 small{color:var(--p-c0392b, #c0392b)}.cbc.p1 small{color:#c8661b}.cbc.p2 small{color:var(--p-b8860b, #b8860b)}
      .cbhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.cbhead h2{font-size:17px;margin:0}
      table.cbt{border-collapse:separate;border-spacing:0}
      table.cbt tr.cbg td{padding:8px 12px;font-size:13px;border-bottom:1px solid var(--line)}
      table.cbt tr.cbg .dot{margin-right:8px;vertical-align:middle;position:relative;top:-1px}
      table.cbt tr.cbg span{color:var(--ink-3);margin-left:4px}
-     table.cbt tr.cbg.p0 td{background:var(--p-fdeceb, #fdeceb);color:#a3261d}table.cbt tr.cbg.p1 td{background:var(--p-fdf1e6, #fdf1e6);color:var(--p-b4560f, #b4560f)}table.cbt tr.cbg.p2 td{background:var(--p-fdf6e0, #fdf6e0);color:var(--p-8a5a00, #8a5a00)}
+     table.cbt tr.cbg.p0 td{background:var(--p-fdeceb, #fdeceb);color:var(--p-a3261d, #a3261d)}table.cbt tr.cbg.p1 td{background:var(--p-fdf1e6, #fdf1e6);color:var(--p-b4560f, #b4560f)}table.cbt tr.cbg.p2 td{background:var(--p-fdf6e0, #fdf6e0);color:var(--p-8a5a00, #8a5a00)}
      table.cbt tr.cbr td:first-child{border-left:4px solid transparent}
      table.cbt tr.cbr.p0 td:first-child{border-left-color:#c0392b}table.cbt tr.cbr.p1 td:first-child{border-left-color:#e08a2c}table.cbt tr.cbr.p2 td:first-child{border-left-color:#e0b02c}
      table.cbt tbody td{vertical-align:top}

@@ -120,7 +120,7 @@ const TT: Record<string, { t: string; c: string }> = {
     .hb .num { text-align: right; font-weight: 700; }
     .db { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
     .btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
-    .bad-t { color: #a3261d; }
+    .bad-t { color: var(--p-a3261d, #a3261d); }
   `],
 })
 export class PtDoiSoat {

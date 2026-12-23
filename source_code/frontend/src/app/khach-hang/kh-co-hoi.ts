@@ -132,9 +132,9 @@ const GD_CLASS: Record<GiaiDoanCH, string> = { 'Mới': 'moi', 'Đã báo giá':
     .tbl td.ma b { font-weight: 700; }
     .tbl td.num { font-weight: 700; white-space: nowrap; }
     .tbl td.goi-y { color: var(--ink-2); font-style: italic; }
-    .tbl td.qua-han { color: #c0392b; font-weight: 600; }
+    .tbl td.qua-han { color: var(--p-c0392b, #c0392b); font-weight: 600; }
     .tbl tbody tr.click:hover td { background: var(--p-f6faf7, #f6faf7); }
-    .sub.neg { color: #c0392b; }
+    .sub.neg { color: var(--p-c0392b, #c0392b); }
 
     /* Bộ lọc dạng viên thuốc (như danh sách khách hàng) */
     .panel ::ng-deep .filters { gap: 10px; margin-bottom: 14px; }
@@ -152,7 +152,7 @@ const GD_CLASS: Record<GiaiDoanCH, string> = { 'Mới': 'moi', 'Đã báo giá':
     .gd.bg { background: var(--p-dce9f8, #dce9f8); color: var(--p-2c5d94, #2c5d94); }
     .gd.dp { background: var(--p-d9f3e0, #d9f3e0); color: var(--p-17663f, #17663f); }
     .gd.thang { background: var(--p-e2f3e9, #e2f3e9); color: var(--p-17663f, #17663f); }
-    .gd.thua { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .gd.thua { background: var(--p-fbe4e1, #fbe4e1); color: var(--p-a3261d, #a3261d); }
     .pt { display: inline-flex; align-items: center; gap: 6px; }
     .av { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--g-dark); color: #fff; font-size: 10px; font-weight: 700; flex: 0 0 auto; }
   `,

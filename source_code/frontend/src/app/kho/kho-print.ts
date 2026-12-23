@@ -25,7 +25,7 @@ const CSS_KHO = `
   table.kho .c { text-align: center; } table.kho .r { text-align: right; }
   .mau-dong.cham-dong { display: flex; }
   .mau-dong.cham-dong .gt { flex: 1; overflow: hidden; white-space: nowrap; margin-left: 6px; }
-  .huy { text-align: center; color: #c00; font-weight: 700; margin: 4px 0; }
+  .huy { text-align: center; color: var(--p-c00, #c00); font-weight: 700; margin: 4px 0; }
   table.ky td { height: 90px; }
 `;
 

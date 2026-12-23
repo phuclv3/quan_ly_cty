@@ -193,7 +193,7 @@ const LOAI_CHIP: Record<string, string> = { 'Thu KH': 'ok', 'Trả NCC': 'info',
     .db { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
     .db.tong { font-size: 14px; border-bottom: 0; }
     .duong { color: var(--p-1f7a45, #1f7a45); font-weight: 600; }
-    .am { color: #a3261d; font-weight: 600; }
+    .am { color: var(--p-a3261d, #a3261d); font-weight: 600; }
     .tim { color: #6b4ab5; font-weight: 600; }
     .btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
     .nw { white-space: nowrap; }

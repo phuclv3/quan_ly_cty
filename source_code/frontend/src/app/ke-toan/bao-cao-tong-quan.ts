@@ -308,9 +308,9 @@ function tranDep(v: number): number {
     .kv { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .k .s { font-size: 11.5px; color: var(--ink-3); }
     .pill { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--g-dark); }
-    .pill.xau { color: #a3261d; }
+    .pill.xau { color: var(--p-a3261d, #a3261d); }
     .dl { font-style: normal; font-weight: 700; color: var(--p-1f7a45, #1f7a45); margin-right: 6px; }
-    .dl.xau { color: #a3261d; }
+    .dl.xau { color: var(--p-a3261d, #a3261d); }
     .spark { width: 80px; height: 28px; flex: 0 0 auto; }
     .spark polyline { fill: none; stroke: var(--p-1f9d55, #1f9d55); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
     .spark.do polyline { stroke: #d6453b; }
@@ -334,9 +334,9 @@ function tranDep(v: number): number {
     .db { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
     .db.tong { border-bottom: 0; font-size: 14px; }
     .db b.duong { color: var(--p-1f7a45, #1f7a45); }
-    .db b.am { color: #a3261d; }
+    .db b.am { color: var(--p-a3261d, #a3261d); }
     .hop { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; }
-    .hop.do { background: var(--p-fdecea, #fdecea); color: #a3261d; }
+    .hop.do { background: var(--p-fdecea, #fdecea); color: var(--p-a3261d, #a3261d); }
     .nho { font-size: 11.5px; margin: 10px 0 0; }
     .donut-wrap { display: grid; place-items: center; margin: 4px 0 10px; }
     .donut { width: 170px; height: 170px; }
@@ -368,7 +368,7 @@ function tranDep(v: number): number {
     .tg.chi { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
     .ng { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surf-3); color: var(--ink-2); white-space: nowrap; }
     .ng.vua { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
-    .ng.nang { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .ng.nang { background: var(--p-fbe4e1, #fbe4e1); color: var(--p-a3261d, #a3261d); }
   `,
 })
 export class BaoCaoTongQuan {

@@ -31,7 +31,7 @@ export const PT_STYLES = `
   .chip { display: inline-block; padding: 1px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--surf-3); color: var(--ink-2); white-space: nowrap; }
   .chip.ok { background: var(--p-e2f3e9, #e2f3e9); color: var(--p-17663f, #17663f); }
   .chip.warn { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
-  .chip.bad { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+  .chip.bad { background: var(--p-fbe4e1, #fbe4e1); color: var(--p-a3261d, #a3261d); }
   .chip.info { background: var(--p-e3effb, #e3effb); color: var(--p-2a5d9f, #2a5d9f); }
   .chip + .chip { margin-top: 3px; }
   a.chip { text-decoration: none; }

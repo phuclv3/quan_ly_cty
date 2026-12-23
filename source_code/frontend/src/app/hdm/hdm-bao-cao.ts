@@ -159,7 +159,8 @@ const ngayNgan = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
     <div class="row-c">
       <section class="card-b">
         <h3>Lô hàng có rủi ro</h3>
-        <div class="tbl-wrap"><table class="tbl">
+        <div class="tbl-wrap"><table class="tbl rr">
+          <colgroup><col style="width:22%"><col style="width:36%"><col style="width:12%"><col style="width:15%"><col style="width:15%"></colgroup>
           <thead><tr><th>Đơn mua</th><th>Nhà cung cấp</th><th>Bước</th><th>Rủi ro</th><th>Phụ trách</th></tr></thead>
           <tbody>
             @for (x of ruiRo(); track x.id) {
@@ -209,10 +210,10 @@ const ngayNgan = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
     .k .l { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
     .k.hero .l, .k.hero .s { color: #fff; }
     .k .v { font-size: 26px; line-height: 1.15; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .k.canh .v { color: #a3261d; }
+    .k.canh .v { color: var(--p-a3261d, #a3261d); }
     .k .s { font-size: 11.5px; color: var(--ink-3); }
     .pill { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--g-dark); }
-    .pill.xau { color: #a3261d; }
+    .pill.xau { color: var(--p-a3261d, #a3261d); }
     .row-a { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-bottom: 14px; }
     .row-c { display: grid; gap: 14px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
     @media (max-width: 1000px) { .row-a, .row-c { grid-template-columns: minmax(0, 1fr); } }
@@ -241,7 +242,7 @@ const ngayNgan = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
     .step b { font-size: 22px; }
     .step span { font-size: 12px; color: var(--ink-2); }
     .hop { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; }
-    .hop.do { background: var(--p-fdecea, #fdecea); color: #a3261d; font-weight: 600; }
+    .hop.do { background: var(--p-fdecea, #fdecea); color: var(--p-a3261d, #a3261d); font-weight: 600; }
     .hb { display: grid; grid-template-columns: 130px 1fr 66px; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 13px; }
     .hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hbar { height: 14px; border-radius: 7px; background: var(--panel); overflow: hidden; }
@@ -255,9 +256,12 @@ const ngayNgan = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
     .tbl thead th { background: var(--panel); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
     .tbl .so { font-weight: 700; color: var(--brand); text-decoration: none; white-space: nowrap; }
     .tbl .kh { min-width: 120px; max-width: 180px; line-height: 1.4; }
+    .tbl.rr { table-layout: fixed; }
+    .tbl.rr .so { white-space: normal; overflow-wrap: anywhere; }
+    .tbl.rr .kh { max-width: none; }
     .st { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
     .st.warn { background: var(--p-fbf0d6, #fbf0d6); color: var(--p-8a5a00, #8a5a00); }
-    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: #a3261d; }
+    .st.bad { background: var(--p-fbe4e1, #fbe4e1); color: var(--p-a3261d, #a3261d); }
     .pt { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
     .av { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 9.5px; font-weight: 700; flex: 0 0 auto; }
   `,

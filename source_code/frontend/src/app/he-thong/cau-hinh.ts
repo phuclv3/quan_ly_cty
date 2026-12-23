@@ -9,7 +9,7 @@ import { fold, pct, viMoment } from '../core/util';
 import { Confirm } from '../shared/confirm';
 import { xuatBanSao } from '../shared/export';
 import { Pager, paginate } from '../shared/pager';
-import { THEMES, Theme, datSamurai, datTheme, samuraiBat, themeHienTai } from '../core/theme';
+import { THEMES, Theme, datNoelBat, datSamurai, datTheme, noelHienThi, samuraiHien, themeHienTai } from '../core/theme';
 
 type Tab = 'tham-so' | 'du-lieu' | 'van-hanh' | 'giao-dien' | 'hoat-canh';
 type Kieu = 'pct' | 'int' | 'text' | 'chon';
@@ -169,6 +169,18 @@ const BANG: { k: TableKey; nhan: string }[] = [
             Khi tắt: không hiện gì cả. Chỉ chạy trên màn hình rộng từ 760px và tự tắt nếu hệ điều hành bật "giảm chuyển động". Lưu trên trình duyệt này.
           </span>
         </label>
+
+        <label class="card" style="display:grid;gap:8px;cursor:pointer;max-width:760px;margin-top:14px">
+          <span class="row" style="gap:10px;align-items:center">
+            <input type="checkbox" role="switch" [checked]="noel()" (change)="datNoelBat($any($event.target).checked)" />
+            <b>Bật hoạt cảnh Giáng sinh (Noel)</b>
+          </span>
+          <span class="sub">
+            Tự động bật từ 19/12 đến hết 26/12 hằng năm (giờ Việt Nam); tắt công tắc để ẩn — năm sau tự bật lại theo ngày. Ngoài dịp này vẫn bật tay được.
+            Khi bật: dây đèn, cành thông ở góc trên trái; cây thông, ông già Noel cùng xe tuần lộc ở góc dưới trái và tuyết rơi.
+            Mỗi lúc chỉ chạy một hoạt cảnh: bật Noel thì hoạt cảnh võ đường tắt, và ngược lại. Lưu trên trình duyệt này.
+          </span>
+        </label>
       }
 
       @case ('van-hanh') {
@@ -231,8 +243,10 @@ export class CauHinhPage {
     pink: ['#fdf2f6', '#fce8ef', '#e91e78'],
   };
   protected readonly theme = signal<Theme>(themeHienTai());
-  protected readonly samurai = samuraiBat;
+  protected readonly samurai = samuraiHien;
   protected readonly datSamurai = datSamurai;
+  protected readonly noel = noelHienThi;
+  protected readonly datNoelBat = datNoelBat;
   protected chonTheme(t: Theme): void {
     datTheme(t);
     this.theme.set(t);

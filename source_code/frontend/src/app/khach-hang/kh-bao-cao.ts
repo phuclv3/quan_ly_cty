@@ -249,7 +249,7 @@ function khoang(nam: number, quy: string, thang: string): Khoang {
     .tbl thead th:first-child { border-top-left-radius: 10px; } .tbl thead th:last-child { border-top-right-radius: 10px; }
     .tbl tbody td { padding-block: 10px; vertical-align: middle; border-bottom: 1px solid var(--line); }
     .tbl td.num:last-child { font-weight: 700; }
-    .neg { color: #c0392b; font-weight: 600; }
+    .neg { color: var(--p-c0392b, #c0392b); font-weight: 600; }
     .tbl tr.tong td { background: var(--panel); }
     .pt { display: inline-flex; align-items: center; gap: 6px; }
     .av { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--g-dark); color: #fff; font-size: 9.5px; font-weight: 700; }
